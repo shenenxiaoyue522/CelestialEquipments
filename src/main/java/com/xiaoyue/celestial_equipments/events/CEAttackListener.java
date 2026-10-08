@@ -1,5 +1,6 @@
 package com.xiaoyue.celestial_equipments.events;
 
+import com.xiaoyue.celestial_equipments.content.equipments.armor.CelestialWitch;
 import com.xiaoyue.celestial_equipments.content.equipments.armor.ChasingSummer;
 import com.xiaoyue.celestial_equipments.content.equipments.armor.MortalShadow;
 import com.xiaoyue.celestial_equipments.content.items.curios.*;
@@ -27,6 +28,7 @@ public class CEAttackListener implements AttackListener {
         if (stack.getItem() instanceof IAttackConfig attack) {
             attack.onCreateSource(stack, event.getAttacker(), event, EquipmentUtils.getLevel(stack));
         }
+        CelestialWitch.onCreateSource(event);
     }
 
     @Override
@@ -34,6 +36,7 @@ public class CEAttackListener implements AttackListener {
         LivingEntity attacker = cache.getAttacker();
         GaleGrip.onAttack(attacker);
         SoulBelt.onAttacked(attacker, cache);
+        CelestialWitch.postAttack(cache);
     }
 
     @Override
@@ -57,7 +60,6 @@ public class CEAttackListener implements AttackListener {
 
     @Override
     public void onHurtMaximized(AttackCache cache, ItemStack weapon) {
-        LivingEntity attacker = cache.getAttacker();
         LivingHurtEvent event = cache.getLivingHurtEvent();
         assert event != null;
         MortalShadow.onHurt(event, cache.getAttackTarget());

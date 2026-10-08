@@ -37,7 +37,7 @@ public class BlankingDagger extends UpgradeableMelee implements IAttackConfig {
     @Override
     public void onMeleeHurt(ItemStack stack, LivingEntity attacker, AttackCache cache, int lv) {
         if (EntityUtils.isLookingBehindTarget(cache.getAttackTarget(), attacker.getEyePosition())) {
-            cache.addHurtModifier(DamageModifier.multBase(dmgConfig.floatMax() * lv));
+            cache.addHurtModifier(DamageModifier.multBase(dmgConfig.floatValue() * lv));
         }
     }
 }

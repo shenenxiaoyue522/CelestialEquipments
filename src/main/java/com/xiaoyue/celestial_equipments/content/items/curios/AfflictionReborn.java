@@ -8,6 +8,7 @@ import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
+import com.xiaoyue.celestial_invoker.content.common.helper.CooldownHelper;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
 import com.xiaoyue.celestial_invoker.invoker.config.value.DoubleConfigEntry;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.SubscribeTooltip;
@@ -17,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -60,18 +62,16 @@ public class AfflictionReborn extends BaseCurioItem {
         return map;
     }
 
-    private static final ThreadLocal<Boolean> APPLYING = ThreadLocal.withInitial(() -> false);
+    private static final String COOLDOWN = "celestial_equipments:affliction_reborn";
 
     public static void onHeal(LivingEntity entity, LivingHealEvent event) {
-        if (APPLYING.get()) return;
+        if (!(entity instanceof Player player)) return;
         LivingEntity target = entity.getLastHurtMob();
         if (target == null || !EquipmentUtils.hasCurio(entity, CEItems.AFFLICTION_REBORN.get())) return;
-        APPLYING.set(true);
-        try {
+        if (CooldownHelper.isCooldownReady(player, COOLDOWN)) {
             EntityUtils.hurtByPlayerOrMob(target, entity, event.getAmount() * dmgConfig.floatValue());
             event.setCanceled(true);
-        } finally {
-            APPLYING.set(false);
+            CooldownHelper.setCooldown(player, COOLDOWN, 10);
         }
     }
 }

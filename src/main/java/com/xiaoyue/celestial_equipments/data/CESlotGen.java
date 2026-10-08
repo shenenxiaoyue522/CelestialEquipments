@@ -25,6 +25,12 @@ public class CESlotGen extends RecordDataProvider {
     @SubscribeTooltip(key = "curios.modifiers.feet")
     public static TooltipEntry feetModifierTooltip = TooltipEntry.define("While wearing as feet: ");
 
+    @SubscribeTooltip(key = "curios.identifier.iridescent")
+    public static TooltipEntry iridescentNameTooltip = TooltipEntry.define("Iridescent");
+
+    @SubscribeTooltip(key = "curios.modifiers.iridescent")
+    public static TooltipEntry iridescentModifierTooltip = TooltipEntry.define("While wearing as iridescent: ");
+
     @Override
     public void add(BiConsumer<String, Record> map) {
         map.accept(CelestialEquipments.MODID + "/curios/entities/player_vanilla", new CurioEntityBuilder(
@@ -34,11 +40,14 @@ public class CESlotGen extends RecordDataProvider {
         ));
         map.accept(CelestialEquipments.MODID + "/curios/entities/player", new CurioEntityBuilder(
                 new ArrayList<>(List.of(new ResourceLocation("player"))),
-                new ArrayList<>(List.of("feet")),
+                new ArrayList<>(List.of("feet", "iridescent")),
                 SlotCondition.of()
         ));
         map.accept(CelestialEquipments.MODID + "/curios/slots/feet", new CurioSlotBuilder(180,
                 new ResourceLocation("item/empty_armor_slot_boots").toString(), 1,
+                CurioSlotBuilder.Operation.SET));
+        map.accept(CelestialEquipments.MODID + "/curios/slots/iridescent", new CurioSlotBuilder(190,
+                CelestialEquipments.loc("slot/iridescent").toString(), 1,
                 CurioSlotBuilder.Operation.SET));
     }
 }

@@ -18,7 +18,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
 import org.jetbrains.annotations.Nullable;
@@ -46,15 +45,13 @@ public class AvariceGrip extends BaseCurioItem {
 
     @SubscribeTooltip(id = "avarice_grip")
     public static TooltipHolder tooltips = TooltipHolder.define(
-            TooltipEntry.define("Reduces attack damage dealt by %s"),
-            TooltipEntry.define("Increases %s level by %s"),
-            TooltipEntry.define("Increases %s level by %s"));
+            TooltipEntry.define("Increases fortune level by %s"),
+            TooltipEntry.define("Increases looting level by %s"));
 
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> list, TooltipFlag pIsAdvanced) {
-        list.add(tooltips.get(0).withGray(TooltipEntry.per(dmgReduceConfig.get())));
-        list.add(tooltips.get(1).withGray(TooltipEntry.enchantment(Enchantments.BLOCK_FORTUNE), TooltipEntry.num(fortuneConfig.get())));
-        list.add(tooltips.get(2).withGray(TooltipEntry.enchantment(Enchantments.MOB_LOOTING), TooltipEntry.num(lootingConfig.get())));
+        list.add(tooltips.get(0).withGray(TooltipEntry.num(fortuneConfig.get())));
+        list.add(tooltips.get(1).withGray(TooltipEntry.num(lootingConfig.get())));
     }
 
     @Override

@@ -1,7 +1,7 @@
-// 1.20.1	2026-09-26T23:47:36.4020405	Registrate Provider for celestial_equipments [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider, Tags (attributes)]
+// 1.20.1	2026-10-08T19:54:18.1523823	Registrate Provider for celestial_equipments [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider, Tags (attributes)]
 84fb0cd8bf3977ce3ed1d21f04b2c689e799301b assets/celestial_equipments/blockstates/assembly_table.json
-465a5ea77048dead1381f4e293438fc42f05fc8b assets/celestial_equipments/lang/en_ud.json
-9a3dcad9c8d918b0e389b983c67ef5ad0bb345a3 assets/celestial_equipments/lang/en_us.json
+a1b96b8961957d29a693a08028b8ab4db63b67d3 assets/celestial_equipments/lang/en_ud.json
+c9011cc3a89dc413ab84976f0213b4676f46404b assets/celestial_equipments/lang/en_us.json
 c3a9cd623dbfb17350a15a19fa312463b2c830f3 assets/celestial_equipments/models/block/assembly_table.json
 d1b5402067d40cef56865a3d0b808c3b2b7a8700 assets/celestial_equipments/models/item/abyssal_disaster.json
 2d30d8e358898482f7c6113f4ee1d906fe120f2c assets/celestial_equipments/models/item/abyssal_disaster_using.json
@@ -113,6 +113,7 @@ c47a29ec5e84761f4b4c0757876c301d9de0f770 assets/celestial_equipments/models/item
 831fb8e85b3c7cd43784fdb2006f6cc5cf00730d assets/celestial_equipments/models/item/guardian_arrow.json
 d3127ae8657a6cdf9c0f7f901aa24bfdec20e879 assets/celestial_equipments/models/item/heaven_bow.json
 f4f719890037509029eb20c5f9a00882d28eb01c assets/celestial_equipments/models/item/heaven_gift.json
+98f433b37e269a2be4dfe386786ac876de95224f assets/celestial_equipments/models/item/iridescent_badge.json
 4472141aabf53f864cb09d40f9bcf7cc1900b0c3 assets/celestial_equipments/models/item/jazz_dagger.json
 797109c1d3af4c53075287e93b05de74ed6c9a55 assets/celestial_equipments/models/item/life_hoe.json
 e99ec7f77202b15e233038ca4104ae387b349c22 assets/celestial_equipments/models/item/light_of_dawn.json
@@ -293,6 +294,7 @@ ce6e62fcfc2b57f58f77965666d61661bbd447ea data/celestial_equipments/tags/items/up
 028b1f33805cb4cc4f7678ff153ede18f65156a7 data/curios/tags/items/belt.json
 d8e657c64afc8ee8e6b57bf890ccc8591b6a8cfe data/curios/tags/items/hands.json
 5b8f3d415596e6b6dd5147611ada746bc900c622 data/curios/tags/items/head.json
+ebe7a8eabc13c320ae9a09ba21ecbffa06e50dab data/curios/tags/items/iridescent.json
 2617ab8c8597af94054b7f3a041a6e65d9b80e8f data/forge/tags/items/armors.json
 2b0923c8a125f91b0c04ba17e9bd29ea3fda82b2 data/forge/tags/items/armors/boots.json
 4b468bd9984e59963c842bb58ddaf1672d77b148 data/forge/tags/items/armors/chestplates.json

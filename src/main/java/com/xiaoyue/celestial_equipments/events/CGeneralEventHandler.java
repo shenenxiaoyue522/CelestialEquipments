@@ -4,6 +4,7 @@ import com.xiaoyue.celestial_core.utils.ItemUtils;
 import com.xiaoyue.celestial_equipments.content.equipments.melee.BloodBinding;
 import com.xiaoyue.celestial_equipments.content.items.ExpBottleItem;
 import com.xiaoyue.celestial_equipments.content.items.RepairKitItem;
+import com.xiaoyue.celestial_equipments.content.items.curios.IridescentBadge;
 import com.xiaoyue.celestial_equipments.content.items.generic.GenericDiggerItem;
 import com.xiaoyue.celestial_equipments.content.items.generic.ICelestialEquip;
 import com.xiaoyue.celestial_equipments.register.CEEffects;
@@ -71,6 +72,15 @@ public class CGeneralEventHandler {
         ItemStack stack = player.getMainHandItem();
         if (stack.getItem() instanceof GenericDiggerItem digger) {
             digger.getBreakSpeed(stack, player, event, EquipmentUtils.getLevel(stack));
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void iridescentBreakSpeed(PlayerEvent.BreakSpeed event) {
+        Player player = event.getEntity();
+        float speed = IridescentBadge.miningSpeed(player);
+        if (speed > 1) {
+            event.setNewSpeed(event.getNewSpeed() * speed);
         }
     }
 

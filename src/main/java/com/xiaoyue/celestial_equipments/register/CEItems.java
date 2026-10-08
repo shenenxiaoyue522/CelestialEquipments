@@ -166,6 +166,7 @@ public class CEItems {
     public static final ItemEntry<WrathHand> WRATH_HAND = hands("wrath_hand", WrathHand::new);
     public static final ItemEntry<AvariceGrip> AVARICE_GRIP = hands("avarice_grip", AvariceGrip::new);
     public static final ItemEntry<SoulBelt> SOUL_BELT = belt("soul_belt", SoulBelt::new);
+    public static final ItemEntry<IridescentBadge> IRIDESCENT_BADGE = iridescent("iridescent_badge", IridescentBadge::new);
 
     public static <T extends Item> ItemBuilder<T, L2Registrate> register(String path, String id, NonNullFunction<Item.Properties, T> factory) {
         return REGISTRATE.item(id, factory).model((ctx, pvd) ->
@@ -239,6 +240,11 @@ public class CEItems {
     public static <T extends Item> ItemEntry<T> belt(String id, NonNullFunction<Item.Properties, T> factory) {
         ALL_EQUIPMENTS.add(id);
         return register("curios/belt", id, factory).tag(curio("belt")).register();
+    }
+
+    public static <T extends Item> ItemEntry<T> iridescent(String id, NonNullFunction<Item.Properties, T> factory) {
+        ALL_EQUIPMENTS.add(id);
+        return register("curios/iridescent", id, factory).tag(curio(IridescentBadge.SLOT)).register();
     }
 
     private static TagKey<Item> curio(String id) {

@@ -121,20 +121,22 @@ public class CelestialWitchModel extends HumanoidModel<LivingEntity> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
+        
+        PartDefinition hat = partdefinition.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
 
-        PartDefinition hat = partdefinition.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(117, 68).addBox(0.5F, -15.5F, -9.5F, -1.0F, 6.0F, 4.0F, new CubeDeformation(0.5F))
-                .texOffs(120, 24).addBox(-1.0F, -12.0F, 3.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 3.1416F, 0.0F));
+        PartDefinition hat_turn = hat.addOrReplaceChild("hat_turn", CubeListBuilder.create().texOffs(117, 68).addBox(0.5F, -15.5F, -9.5F, -1.0F, 6.0F, 4.0F, new CubeDeformation(0.5F))
+                .texOffs(120, 24).addBox(-1.0F, -12.0F, 3.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.5f, 0.0F, 0.0F, 3.1416F, 0.0F));
 
-        PartDefinition Hat3_r1 = hat.addOrReplaceChild("Hat3_r1", CubeListBuilder.create().texOffs(116, 61).addBox(0.0F, -3.0F, -6.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.5F)), PartPose.offsetAndRotation(-1.0F, -18.5F, -1.0F, 1.0908F, 0.0F, 0.0F));
+        PartDefinition Hat3_r1 = hat_turn.addOrReplaceChild("Hat3_r1", CubeListBuilder.create().texOffs(116, 61).addBox(0.0F, -3.0F, -6.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.5F)), PartPose.offsetAndRotation(-1.0F, -18.5F, -1.0F, 1.0908F, 0.0F, 0.0F));
 
-        PartDefinition Hat2_r1 = hat.addOrReplaceChild("Hat2_r1", CubeListBuilder.create().texOffs(112, 59).addBox(-2.0F, -1.0F, -4.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.5F)), PartPose.offsetAndRotation(0.0F, -13.5F, 0.0F, 0.4363F, 0.0F, 0.0F));
+        PartDefinition Hat2_r1 = hat_turn.addOrReplaceChild("Hat2_r1", CubeListBuilder.create().texOffs(112, 59).addBox(-2.0F, -1.0F, -4.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.5F)), PartPose.offsetAndRotation(0.0F, -13.5F, 0.0F, 0.4363F, 0.0F, 0.0F));
 
-        PartDefinition Hat1Outline_r1 = hat.addOrReplaceChild("Hat1Outline_r1", CubeListBuilder.create().texOffs(94, 31).addBox(-4.5F, 1.5F, -5.5F, 9.0F, 1.0F, 9.0F, new CubeDeformation(0.2F))
+        PartDefinition Hat1Outline_r1 = hat_turn.addOrReplaceChild("Hat1Outline_r1", CubeListBuilder.create().texOffs(94, 31).addBox(-4.5F, 1.5F, -5.5F, 9.0F, 1.0F, 9.0F, new CubeDeformation(0.2F))
                 .texOffs(96, 46).addBox(-4.0F, -0.5F, -5.0F, 8.0F, 3.0F, 8.0F, new CubeDeformation(0.5F)), PartPose.offsetAndRotation(0.0F, -11.0F, 0.0F, 0.1309F, 0.0F, 0.0F));
 
-        PartDefinition HatBase2_r1 = hat.addOrReplaceChild("HatBase2_r1", CubeListBuilder.create().texOffs(57, 78).addBox(-2.0F, -2.0F, -6.0F, 8.0F, 1.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-4.9368F, -6.0875F, 0.0F, 0.0F, 0.0F, -0.3927F));
+        PartDefinition HatBase2_r1 = hat_turn.addOrReplaceChild("HatBase2_r1", CubeListBuilder.create().texOffs(57, 78).addBox(-2.0F, -2.0F, -6.0F, 8.0F, 1.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-4.9368F, -6.0875F, 0.0F, 0.0F, 0.0F, -0.3927F));
 
-        PartDefinition HatBase1_r1 = hat.addOrReplaceChild("HatBase1_r1", CubeListBuilder.create().texOffs(57, 78).addBox(-2.0F, -2.0F, -6.0F, 8.0F, 1.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.9235F, -7.6182F, 0.0F, 0.0F, 0.0F, 0.3927F));
+        PartDefinition HatBase1_r1 = hat_turn.addOrReplaceChild("HatBase1_r1", CubeListBuilder.create().texOffs(57, 78).addBox(-2.0F, -2.0F, -6.0F, 8.0F, 1.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.9235F, -7.6182F, 0.0F, 0.0F, 0.0F, 0.3927F));
 
         PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.36F))
                 .texOffs(0, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.66F))
