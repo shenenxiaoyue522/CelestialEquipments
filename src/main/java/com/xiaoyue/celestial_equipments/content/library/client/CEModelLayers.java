@@ -8,4 +8,7 @@ public class CEModelLayers {
     public static final ModelLayerLocation CELESTIAL_WITCH_ARMOR_LAYER =
             new ModelLayerLocation(CelestialEquipments.loc("celestial_witch_armor"), "main");
 
+    public static final ModelLayerLocation EARTH_KNIGHT_ARMOR_LAYER =
+            new ModelLayerLocation(CelestialEquipments.loc("earth_knight_armor"), "main");
+
 }

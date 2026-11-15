@@ -3,7 +3,10 @@ package com.xiaoyue.celestial_equipments.content.items.generic;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import com.xiaoyue.celestial_core.utils.EntityUtils;
-import com.xiaoyue.celestial_equipments.content.library.MeleeType;
+import com.xiaoyue.celestial_equipments.content.library.ICelestialEquip;
+import com.xiaoyue.celestial_equipments.content.library.art.IWeaponArt;
+import com.xiaoyue.celestial_equipments.content.library.client.anim.WeaponArtClientExtensions;
+import com.xiaoyue.celestial_equipments.content.library.type.MeleeType;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.SubscribeTooltip;
@@ -12,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -22,16 +26,19 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class UpgradeableMelee extends Item implements ICelestialEquip {
     public final MeleeType type;
@@ -103,6 +110,28 @@ public class UpgradeableMelee extends Item implements ICelestialEquip {
     }
 
     protected void attacked(ItemStack stack, LivingEntity target, LivingEntity attacker, int lv) {
+    }
+
+    @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player != null && player.isShiftKeyDown() && this instanceof IWeaponArt art) {
+            return art.useWeaponArt(context.getLevel(), player, context.getHand()).getResult();
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+        if (player.isShiftKeyDown() && this instanceof IWeaponArt art) {
+            return art.useWeaponArt(player.level(), player, hand).getResult();
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(WeaponArtClientExtensions.INSTANCE);
     }
 
     @Override

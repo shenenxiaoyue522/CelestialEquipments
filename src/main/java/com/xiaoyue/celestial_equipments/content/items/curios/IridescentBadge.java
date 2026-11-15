@@ -2,9 +2,10 @@ package com.xiaoyue.celestial_equipments.content.items.curios;
 
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
+import com.xiaoyue.celestial_core.content.generic.PlayerFlagData;
 import com.xiaoyue.celestial_equipments.content.container.IridescentBadgeMenu;
 import com.xiaoyue.celestial_equipments.content.container.SimpleInventory;
-import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.SimpleCurioItem;
 import com.xiaoyue.celestial_equipments.content.library.DyeAttribute;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.register.CEMenus;
@@ -12,6 +13,9 @@ import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.SubscribeTooltip;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipEntry;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipHolder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -26,6 +30,9 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
@@ -33,10 +40,12 @@ import top.theillusivec4.curios.api.SlotResult;
 
 import java.util.*;
 
-public class IridescentBadge extends BaseCurioItem {
+public class IridescentBadge extends SimpleCurioItem {
 
     public static final String SLOT = "iridescent";
     public static final int SLOTS = 20;
+
+    private static final String GRANTED = "celestial_equipments:iridescent_badge_granted";
 
     @SubscribeTooltip(id = "iridescent_badge")
     public static TooltipHolder tooltips = TooltipHolder.define(
@@ -109,6 +118,37 @@ public class IridescentBadge extends BaseCurioItem {
         return equipped(player)
                 .map(stack -> (float) DyeAttribute.CYAN.multiplier(countDyes(stack).getOrDefault(DyeAttribute.CYAN, 0)))
                 .orElse(1F);
+    }
+
+    public static void grantOnFirstLootChest(ServerPlayer player, Level level, BlockPos pos) {
+        if (player.isSpectator()) return;
+        if (PlayerFlagData.hasFlag(player, GRANTED)) return;
+        if (!(level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container)) return;
+        if (!hasPendingLoot(level, pos, container)) return;
+        PlayerFlagData.addFlag(player, GRANTED);
+        container.unpackLootTable(player);
+        ItemStack badge = CEItems.IRIDESCENT_BADGE.asStack();
+        for (int i = 0; i < container.getContainerSize(); i++) {
+            if (container.getItem(i).isEmpty()) {
+                container.setItem(i, badge);
+                return;
+            }
+        }
+        if (!player.getInventory().add(badge)) {
+            player.drop(badge, false);
+        }
+    }
+
+    private static boolean hasPendingLoot(Level level, BlockPos pos, RandomizableContainerBlockEntity container) {
+        if (isUnlooted(container)) return true;
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof ChestBlock)) return false;
+        Direction dir = ChestBlock.getConnectedDirection(state);
+        return level.getBlockEntity(pos.relative(dir)) instanceof RandomizableContainerBlockEntity other && isUnlooted(other);
+    }
+
+    private static boolean isUnlooted(RandomizableContainerBlockEntity container) {
+        return container.saveWithoutMetadata().contains(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, Tag.TAG_STRING);
     }
 
     public static void refresh(Player player) {

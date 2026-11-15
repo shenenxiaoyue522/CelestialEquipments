@@ -1,0 +1,23 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "minecraft:iron_leggings"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "celestial_core:ocean_ingot"
+    },
+    {
+      "item": "celestial_core:reinforced_ocean_ingot"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:deep_guardian_leggings",
+    "nbt": "{Damage:0}"
+  }
+}

@@ -1,6 +1,6 @@
 package com.xiaoyue.celestial_equipments.content.entities;
 
-import com.xiaoyue.celestial_equipments.content.equipments.misc.Senbonzakura;
+import com.xiaoyue.celestial_equipments.content.items.equipments.misc.Senbonzakura;
 import com.xiaoyue.celestial_equipments.register.CEEntities;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_invoker.content.entities.SimpleThrowEntity;

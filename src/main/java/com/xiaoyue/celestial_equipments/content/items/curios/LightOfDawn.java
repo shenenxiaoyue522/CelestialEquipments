@@ -2,7 +2,7 @@ package com.xiaoyue.celestial_equipments.content.items.curios;
 
 import com.xiaoyue.celestial_core.utils.EntityUtils;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
-import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.SimpleCurioItem;
 import com.xiaoyue.celestial_equipments.data.CETagGen;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class LightOfDawn extends BaseCurioItem implements IAirBladeUser {
+public class LightOfDawn extends SimpleCurioItem implements IAirBladeUser {
     public LightOfDawn(Properties properties) {
         super(properties);
     }
@@ -42,7 +42,7 @@ public class LightOfDawn extends BaseCurioItem implements IAirBladeUser {
     public static TooltipHolder tooltips = TooltipHolder.define(
             TooltipEntry.define("When wielding a melee weapon with an equipment level greater than %s"),
             TooltipEntry.define("Additionally launches a Radiant Blade forward"),
-            TooltipEntry.define("The Radiant Blade deals %s of your attack damage"));
+            TooltipEntry.define("The Air Blade deals %s of your attack damage"));
 
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> list, TooltipFlag pIsAdvanced) {

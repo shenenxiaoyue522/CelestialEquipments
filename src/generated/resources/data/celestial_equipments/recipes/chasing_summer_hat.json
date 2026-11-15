@@ -1,0 +1,20 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "minecraft:leather_helmet"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "celestial_core:sakura_fragment"
+    },
+    {
+      "item": "minecraft:pink_petals"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:chasing_summer_hat",
+    "nbt": "{Damage:0}"
+  }
+}

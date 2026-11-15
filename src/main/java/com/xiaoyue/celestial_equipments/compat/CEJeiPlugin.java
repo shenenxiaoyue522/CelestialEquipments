@@ -2,6 +2,7 @@ package com.xiaoyue.celestial_equipments.compat;
 
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
 import com.xiaoyue.celestial_equipments.content.container.CEForgeTableScreen;
+import com.xiaoyue.celestial_equipments.data.CEGMLProvider;
 import com.xiaoyue.celestial_equipments.register.CEBlocks;
 import com.xiaoyue.celestial_equipments.register.CERecipes;
 import dev.xkmc.l2library.util.Proxy;
@@ -35,6 +36,7 @@ public class CEJeiPlugin implements IModPlugin {
         Level level = Proxy.getClientWorld();
         assert level != null;
         registration.addRecipes(CE_FORGE.getRecipeType(), level.getRecipeManager().getAllRecipesFor(CERecipes.RT_FORGE.get()));
+        CEGMLProvider.addInfo(registration::addItemStackInfo);
     }
 
     @Override

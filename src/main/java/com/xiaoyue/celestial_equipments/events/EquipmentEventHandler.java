@@ -2,11 +2,11 @@ package com.xiaoyue.celestial_equipments.events;
 
 import com.xiaoyue.celestial_core.utils.ItemUtils;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
-import com.xiaoyue.celestial_equipments.content.equipments.armor.ChasingSummer;
-import com.xiaoyue.celestial_equipments.content.equipments.melee.AvariceBlade;
-import com.xiaoyue.celestial_equipments.content.equipments.tool.LifeHoe;
 import com.xiaoyue.celestial_equipments.content.items.curios.AfflictionReborn;
 import com.xiaoyue.celestial_equipments.content.items.curios.LightOfDawn;
+import com.xiaoyue.celestial_equipments.content.items.equipments.armor.ChasingSummer;
+import com.xiaoyue.celestial_equipments.content.items.equipments.melee.AvariceBlade;
+import com.xiaoyue.celestial_equipments.content.items.equipments.tool.LifeHoe;
 import com.xiaoyue.celestial_equipments.content.library.network.ClickEmptyPayload;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;

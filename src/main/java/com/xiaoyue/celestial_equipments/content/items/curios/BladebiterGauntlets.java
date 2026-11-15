@@ -1,6 +1,6 @@
 package com.xiaoyue.celestial_equipments.content.items.curios;
 
-import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.SimpleCurioItem;
 import com.xiaoyue.celestial_equipments.content.library.IAttackConfig;
 import com.xiaoyue.celestial_equipments.data.CETagGen;
 import com.xiaoyue.celestial_equipments.register.CEItems;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class BladebiterGauntlets extends BaseCurioItem {
+public class BladebiterGauntlets extends SimpleCurioItem {
     public BladebiterGauntlets(Properties properties) {
         super(properties);
     }

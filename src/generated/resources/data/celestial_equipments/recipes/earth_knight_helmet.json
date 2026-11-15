@@ -1,0 +1,20 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "minecraft:iron_helmet"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "celestial_core:earth_core"
+    },
+    {
+      "item": "minecraft:obsidian"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:earth_knight_helmet",
+    "nbt": "{Damage:0}"
+  }
+}

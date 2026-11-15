@@ -2,7 +2,7 @@ package com.xiaoyue.celestial_equipments.content.items.curios;
 
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.SimpleCurioItem;
 import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
 import com.xiaoyue.celestial_invoker.invoker.config.value.DoubleConfigEntry;
@@ -14,7 +14,7 @@ import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.UUID;
 
-public class AmethystGauntlets extends BaseCurioItem {
+public class AmethystGauntlets extends SimpleCurioItem {
     public AmethystGauntlets(Properties properties) {
         super(properties);
     }

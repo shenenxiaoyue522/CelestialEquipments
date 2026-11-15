@@ -1,0 +1,26 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "celestial_equipments:artifact_design"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:glowstone"
+    },
+    {
+      "item": "celestial_core:light_fragment"
+    },
+    {
+      "item": "celestial_core:pure_nether_star"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:brilliant_glory",
+    "nbt": "{Damage:0}"
+  }
+}

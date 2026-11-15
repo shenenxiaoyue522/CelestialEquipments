@@ -1,0 +1,14 @@
+{
+  "entries": [
+    "celestial_equipments:chests/end_city_treasure",
+    "celestial_equipments:chests/abandoned_mineshaft",
+    "celestial_equipments:chests/ancient_city",
+    "celestial_equipments:chests/simple_dungeon",
+    "celestial_equipments:chests/bastion_treasure",
+    "celestial_equipments:drops/artifact_design",
+    "celestial_equipments:chests/jungle_temple",
+    "celestial_equipments:chests/woodland_mansion",
+    "celestial_equipments:chests/nether_bridge"
+  ],
+  "replace": false
+}

@@ -1,6 +1,6 @@
 package com.xiaoyue.celestial_equipments.content.recipes;
 
-import com.xiaoyue.celestial_equipments.content.items.generic.ICelestialEquip;
+import com.xiaoyue.celestial_equipments.content.library.ICelestialEquip;
 import com.xiaoyue.celestial_equipments.register.CERecipes;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.content.common.Bindings;

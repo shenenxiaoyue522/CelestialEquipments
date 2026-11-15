@@ -6,28 +6,28 @@ import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import com.xiaoyue.celestial_core.utils.IRarityUtils;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
-import com.xiaoyue.celestial_equipments.content.equipments.armor.*;
-import com.xiaoyue.celestial_equipments.content.equipments.arrow.*;
-import com.xiaoyue.celestial_equipments.content.equipments.bow.*;
-import com.xiaoyue.celestial_equipments.content.equipments.crossbow.GlintstoneResonance;
-import com.xiaoyue.celestial_equipments.content.equipments.crossbow.SakuraBloom;
-import com.xiaoyue.celestial_equipments.content.equipments.crossbow.SonicCrossbow;
-import com.xiaoyue.celestial_equipments.content.equipments.crossbow.VirtualGoldCrossbow;
-import com.xiaoyue.celestial_equipments.content.equipments.melee.*;
-import com.xiaoyue.celestial_equipments.content.equipments.misc.AbyssSacrificeDagger;
-import com.xiaoyue.celestial_equipments.content.equipments.misc.BubblingScepter;
-import com.xiaoyue.celestial_equipments.content.equipments.misc.ResonantRuinDagger;
-import com.xiaoyue.celestial_equipments.content.equipments.misc.Senbonzakura;
-import com.xiaoyue.celestial_equipments.content.equipments.tool.*;
-import com.xiaoyue.celestial_equipments.content.equipments.trident.AbyssalDisaster;
-import com.xiaoyue.celestial_equipments.content.equipments.trident.OceanTide;
-import com.xiaoyue.celestial_equipments.content.equipments.trident.PoseidonWrath;
 import com.xiaoyue.celestial_equipments.content.items.ArtifactDesign;
 import com.xiaoyue.celestial_equipments.content.items.ExpBottleItem;
 import com.xiaoyue.celestial_equipments.content.items.RepairKitItem;
 import com.xiaoyue.celestial_equipments.content.items.curios.*;
+import com.xiaoyue.celestial_equipments.content.items.equipments.armor.*;
+import com.xiaoyue.celestial_equipments.content.items.equipments.arrow.*;
+import com.xiaoyue.celestial_equipments.content.items.equipments.bow.*;
+import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.GlintstoneResonance;
+import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.SakuraBloom;
+import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.SonicCrossbow;
+import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.VirtualGoldCrossbow;
+import com.xiaoyue.celestial_equipments.content.items.equipments.melee.*;
+import com.xiaoyue.celestial_equipments.content.items.equipments.misc.AbyssSacrificeDagger;
+import com.xiaoyue.celestial_equipments.content.items.equipments.misc.BubblingScepter;
+import com.xiaoyue.celestial_equipments.content.items.equipments.misc.ResonantRuinDagger;
+import com.xiaoyue.celestial_equipments.content.items.equipments.misc.Senbonzakura;
+import com.xiaoyue.celestial_equipments.content.items.equipments.tool.*;
+import com.xiaoyue.celestial_equipments.content.items.equipments.trident.AbyssalDisaster;
+import com.xiaoyue.celestial_equipments.content.items.equipments.trident.OceanTide;
+import com.xiaoyue.celestial_equipments.content.items.equipments.trident.PoseidonWrath;
 import com.xiaoyue.celestial_equipments.content.items.generic.GenericArrowItem;
-import com.xiaoyue.celestial_equipments.content.library.DiggerType;
+import com.xiaoyue.celestial_equipments.content.library.type.DiggerType;
 import com.xiaoyue.celestial_equipments.data.CETagGen;
 import com.xiaoyue.celestial_invoker.content.common.entry.ArmorSetEntry;
 import com.xiaoyue.celestial_invoker.content.common.helper.ItemModelHelper;
@@ -194,7 +194,8 @@ public class CEItems {
     public static <T extends Item> ItemEntry<T> melee(String id, NonNullSupplier<T> factory) {
         ALL_EQUIPMENTS.add(id);
         return REGISTRATE.item(id, p -> factory.get()).model((ctx, pvd)
-                -> pvd.handheld(ctx, pvd.modLoc("item/melee/" + ctx.getName()))).tag(ItemTags.SWORDS, CETagGen.UPGRADEABLE_MELEE).register();
+                        -> pvd.handheld(ctx, pvd.modLoc("item/melee/" + ctx.getName())))
+                .tag(ItemTags.SWORDS, CETagGen.UPGRADEABLE_MELEE).register();
     }
 
     @SafeVarargs

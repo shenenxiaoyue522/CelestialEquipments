@@ -1,6 +1,7 @@
 package com.xiaoyue.celestial_equipments.data;
 
 import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.util.entry.ItemEntry;
 import com.xiaoyue.celestial_core.register.CCItems;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
 import com.xiaoyue.celestial_equipments.content.recipes.CEForgeRecipeBuilder;
@@ -12,6 +13,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -59,6 +61,9 @@ public class CERecipeGen {
         unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CEItems.REINFORCED_GRIP)::unlockedBy, Items.STICK)
                 .requires(Items.STICK).requires(Items.COPPER_INGOT).requires(Items.COPPER_INGOT).requires(Items.NETHER_BRICK)
                 .requires(Items.QUARTZ).save(pvd);
+        unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CEItems.GEAR_ESSENCE_PLATE)::unlockedBy, Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT).requires(Items.COPPER_INGOT).requires(Items.COPPER_INGOT).requires(Items.QUARTZ)
+                .save(pvd);
         // arrow
         unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CEItems.TRAINING_ARROW, 2)::unlockedBy, Items.STICK)
                 .requires(Items.STICK).requires(Items.PAPER).requires(Items.PAPER).requires(Items.IRON_NUGGET).requires(Items.IRON_NUGGET)
@@ -106,10 +111,21 @@ public class CERecipeGen {
                 .material(CCItems.DEATH_ESSENCE).material(Items.LAPIS_LAZULI).material(Items.ENDER_PEARL)
                 .material(Items.NETHERITE_SCRAP)::unlockedBy, CCItems.DEATH_ESSENCE.get())
                 .save(pvd, getID(CEItems.ABYSS_SACRIFICE_DAGGER));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.SENBONZAKURA.asStack())
+                .material(CCItems.SAKURA_STEEL).material(CCItems.SAKURA_FRAGMENT).material(Items.EMERALD)
+                .material(Items.CHERRY_LEAVES)::unlockedBy, CCItems.SAKURA_STEEL.get())
+                .save(pvd, getID(CEItems.SENBONZAKURA));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.BUBBLING_SCEPTER.asStack())
+                .material(CCItems.OCEAN_INGOT).material(CCItems.OCEAN_ESSENCE).material(Items.HEART_OF_THE_SEA)
+                .material(Items.PRISMARINE_CRYSTALS)::unlockedBy, CCItems.OCEAN_INGOT.get())
+                .save(pvd, getID(CEItems.BUBBLING_SCEPTER));
         // melee
-        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.SAKURA_BLADE.asStack())
-                .material(CCItems.SAKURA_STEEL).material(Items.LAPIS_LAZULI).material(Items.FLINT)::unlockedBy, CEItems.REINFORCED_GRIP.get())
+        unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.SAKURA_BLADE.asStack())
+                .material(CCItems.SAKURA_STEEL).material(Items.EMERALD).material(Items.FLINT)::unlockedBy, CCItems.SAKURA_STEEL.get())
                 .save(pvd, getID(CEItems.SAKURA_BLADE));
+        unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.DECEITFUL_BLADE.asStack())
+                .material(CCItems.VIRTUAL_GOLD_INGOT).material(Items.REDSTONE).material(Items.FLINT)::unlockedBy, CCItems.SAKURA_STEEL.get())
+                .save(pvd, getID(CEItems.DECEITFUL_BLADE));
         unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.UNDEAD_SWORD.asStack())
                 .material(Items.EMERALD).material(Items.GLOWSTONE_DUST).material(Items.NETHERITE_SCRAP)
                 .material(Items.BONE)::unlockedBy, CEItems.REINFORCED_GRIP.get())
@@ -157,6 +173,18 @@ public class CERecipeGen {
                 .material(Items.AMETHYST_SHARD).material(Items.BOOK).material(Items.GLOW_INK_SAC)
                 .material(CCItems.TREASURE_FRAGMENT)::unlockedBy, Items.DIAMOND_SWORD)
                 .save(pvd, getID(CEItems.JAZZ_DAGGER));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.BLOODCLOT_SWORD.asStack())
+                .material(CCItems.HEART_FRAGMENT).material(Items.ROTTEN_FLESH).material(Items.REDSTONE)
+                .material(Items.BLAZE_POWDER)::unlockedBy, CCItems.HEART_FRAGMENT.get())
+                .save(pvd, getID(CEItems.BLOODCLOT_SWORD));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.ARTIFACT_DESIGN.get(), CEItems.BRILLIANT_GLORY.asStack())
+                .material(Items.GOLD_BLOCK).material(Items.GLOWSTONE).material(CCItems.LIGHT_FRAGMENT)
+                .material(CCItems.PURE_NETHER_STAR)::unlockedBy, CEItems.ARTIFACT_DESIGN.get())
+                .save(pvd, getID(CEItems.BRILLIANT_GLORY));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.ARTIFACT_DESIGN.get(), CEItems.GLINTSTONE_SCYTHE.asStack())
+                .material(CEItems.GLINTSTONE_DIAMOND).material(Items.GLOWSTONE).material(Items.AMETHYST_SHARD)
+                .material(Items.GOLD_INGOT)::unlockedBy, CEItems.GLINTSTONE_DIAMOND.get())
+                .save(pvd, getID(CEItems.GLINTSTONE_SCYTHE));
         // upgrade
         unlock(pvd, new CEForgeRecipeBuilder(CETagGen.UPGRADEABLE_MELEE, ItemStack.EMPTY)
                 .material(Items.IRON_INGOT).material(Items.COPPER_INGOT).material(Items.COPPER_INGOT)
@@ -304,6 +332,60 @@ public class CERecipeGen {
                 .material(Items.DIAMOND).material(Items.BOOK).material(Items.SANDSTONE)
                 .material(Items.NAUTILUS_SHELL)::unlockedBy, Items.DIAMOND).isUpgrade(20)
                 .save(pvd, CelestialEquipments.loc("upgrade/trident_upgrade_20"));
+        // armor
+        forgeArmor(pvd, Items.LEATHER_HELMET, CEItems.CELESTIAL_WITCH.getHelmet(),
+                CCItems.LIGHT_FRAGMENT, Items.AMETHYST_SHARD);
+        forgeArmor(pvd, Items.LEATHER_CHESTPLATE, CEItems.CELESTIAL_WITCH.getChestplate(),
+                CCItems.LIGHT_FRAGMENT, Items.AMETHYST_SHARD, Items.GLOWSTONE_DUST);
+        forgeArmor(pvd, Items.LEATHER_LEGGINGS, CEItems.CELESTIAL_WITCH.getLeggings(),
+                CCItems.LIGHT_FRAGMENT, Items.AMETHYST_SHARD, Items.GLOWSTONE_DUST);
+        forgeArmor(pvd, Items.LEATHER_BOOTS, CEItems.CELESTIAL_WITCH.getBoots(),
+                CCItems.LIGHT_FRAGMENT, Items.GLOWSTONE_DUST);
+
+        forgeArmor(pvd, Items.IRON_HELMET, CEItems.EARTH_KNIGHT.getHelmet(),
+                CCItems.EARTH_CORE, Items.OBSIDIAN);
+        forgeArmor(pvd, Items.IRON_CHESTPLATE, CEItems.EARTH_KNIGHT.getChestplate(),
+                CCItems.EARTH_CORE, Items.OBSIDIAN, Items.IRON_BLOCK);
+        forgeArmor(pvd, Items.IRON_LEGGINGS, CEItems.EARTH_KNIGHT.getLeggings(),
+                CCItems.EARTH_CORE, Items.OBSIDIAN, Items.IRON_BLOCK);
+        forgeArmor(pvd, Items.IRON_BOOTS, CEItems.EARTH_KNIGHT.getBoots(),
+                CCItems.EARTH_CORE, Items.IRON_BLOCK);
+
+        forgeArmor(pvd, Items.LEATHER_HELMET, CEItems.CHASING_SUMMER.getHelmet(),
+                CCItems.SAKURA_FRAGMENT, Items.PINK_PETALS);
+        forgeArmor(pvd, Items.LEATHER_CHESTPLATE, CEItems.CHASING_SUMMER.getChestplate(),
+                CCItems.SAKURA_FRAGMENT, Items.PINK_PETALS, Items.PHANTOM_MEMBRANE);
+        forgeArmor(pvd, Items.LEATHER_LEGGINGS, CEItems.CHASING_SUMMER.getLeggings(),
+                CCItems.SAKURA_FRAGMENT, Items.PINK_PETALS, Items.PHANTOM_MEMBRANE);
+        forgeArmor(pvd, Items.LEATHER_BOOTS, CEItems.CHASING_SUMMER.getBoots(),
+                CCItems.SAKURA_FRAGMENT, Items.PHANTOM_MEMBRANE);
+
+        forgeArmor(pvd, Items.DIAMOND_HELMET, CEItems.MORTAL_SHADOW.getHelmet(),
+                CCItems.MIDNIGHT_FRAGMENT, Items.ECHO_SHARD);
+        forgeArmor(pvd, Items.DIAMOND_CHESTPLATE, CEItems.MORTAL_SHADOW.getChestplate(),
+                CCItems.MIDNIGHT_FRAGMENT, Items.OBSIDIAN, Items.ECHO_SHARD);
+        forgeArmor(pvd, Items.DIAMOND_LEGGINGS, CEItems.MORTAL_SHADOW.getLeggings(),
+                CCItems.MIDNIGHT_FRAGMENT, Items.OBSIDIAN, Items.ECHO_SHARD);
+        forgeArmor(pvd, Items.DIAMOND_BOOTS, CEItems.MORTAL_SHADOW.getBoots(),
+                CCItems.MIDNIGHT_FRAGMENT, Items.ECHO_SHARD);
+
+        forgeArmor(pvd, Items.IRON_HELMET, CEItems.DEEP_GUARDIAN.getHelmet(),
+                CCItems.OCEAN_INGOT, Items.PRISMARINE_CRYSTALS);
+        forgeArmor(pvd, Items.IRON_CHESTPLATE, CEItems.DEEP_GUARDIAN.getChestplate(),
+                CCItems.OCEAN_INGOT, CCItems.REINFORCED_OCEAN_INGOT, Items.PRISMARINE_CRYSTALS);
+        forgeArmor(pvd, Items.IRON_LEGGINGS, CEItems.DEEP_GUARDIAN.getLeggings(),
+                CCItems.OCEAN_INGOT, CCItems.REINFORCED_OCEAN_INGOT, Items.PRISMARINE_CRYSTALS);
+        forgeArmor(pvd, Items.IRON_BOOTS, CEItems.DEEP_GUARDIAN.getBoots(),
+                CCItems.OCEAN_INGOT, Items.PRISMARINE_CRYSTALS);
+    }
+
+    private static void forgeArmor(RegistrateRecipeProvider pvd, Item base, ItemEntry<? extends Item> output,
+                                   ItemLike... materials) {
+        CEForgeRecipeBuilder builder = new CEForgeRecipeBuilder(base, output.asStack());
+        for (ItemLike material : materials) {
+            builder.material(material);
+        }
+        unlock(pvd, builder::unlockedBy, base).save(pvd, getID(output));
     }
 
     public static ResourceLocation getID(ItemLike item, String path) {

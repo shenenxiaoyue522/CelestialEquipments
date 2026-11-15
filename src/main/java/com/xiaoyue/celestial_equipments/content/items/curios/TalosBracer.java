@@ -2,7 +2,7 @@ package com.xiaoyue.celestial_equipments.content.items.curios;
 
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.SimpleCurioItem;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
@@ -23,7 +23,7 @@ import top.theillusivec4.curios.api.SlotContext;
 import java.util.List;
 import java.util.UUID;
 
-public class TalosBracer extends BaseCurioItem {
+public class TalosBracer extends SimpleCurioItem {
     public TalosBracer(Properties properties) {
         super(properties);
     }

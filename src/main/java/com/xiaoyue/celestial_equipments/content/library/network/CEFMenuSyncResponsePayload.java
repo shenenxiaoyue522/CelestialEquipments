@@ -1,58 +1,47 @@
 package com.xiaoyue.celestial_equipments.content.library.network;
 
+import com.xiaoyue.celestial_equipments.CelestialEquipments;
 import com.xiaoyue.celestial_equipments.content.container.CEForgeTableMenu;
-import com.xiaoyue.celestial_invoker.content.network.NetworkHandler;
+import dev.xkmc.l2serial.network.SerialPacketBase;
+import dev.xkmc.l2serial.serialization.SerialClass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.PacketDistributor;
 
-import java.util.function.Supplier;
+@SerialClass
+public class CEFMenuSyncResponsePayload extends SerialPacketBase {
 
-public class CEFMenuSyncResponsePayload {
+    @SerialClass.SerialField
+    public int containerId;
 
-    private final int containerId;
-    private final NonNullList<ItemStack> items;
+    @SerialClass.SerialField
+    public ItemStack[] items;
+
+    @Deprecated
+    public CEFMenuSyncResponsePayload() {
+    }
 
     public CEFMenuSyncResponsePayload(int containerId, NonNullList<ItemStack> items) {
         this.containerId = containerId;
-        this.items = items;
+        this.items = items.toArray(new ItemStack[0]);
     }
 
-    public static void encode(CEFMenuSyncResponsePayload msg, FriendlyByteBuf buf) {
-        buf.writeInt(msg.containerId);
-        buf.writeInt(msg.items.size());
-        for (ItemStack stack : msg.items) {
-            buf.writeItem(stack);
-        }
-    }
-
-    public static CEFMenuSyncResponsePayload decode(FriendlyByteBuf buf) {
-        int containerId = buf.readInt();
-        int size = buf.readInt();
-        NonNullList<ItemStack> items = NonNullList.withSize(size, ItemStack.EMPTY);
-        for (int i = 0; i < size; i++) {
-            items.set(i, buf.readItem());
-        }
-        return new CEFMenuSyncResponsePayload(containerId, items);
-    }
-
-    public void handle(Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+    @Override
+    public void handle(NetworkEvent.Context ctx) {
+        ctx.enqueueWork(() -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player != null && mc.player.containerMenu instanceof CEForgeTableMenu menu && menu.containerId == containerId) {
-                for (int i = 0; i < items.size() && i < menu.slots.size(); i++) {
-                    menu.slots.get(i).set(items.get(i));
+                for (int i = 0; i < items.length && i < menu.slots.size(); i++) {
+                    menu.slots.get(i).set(items[i]);
                 }
             }
         });
-        ctx.get().setPacketHandled(true);
+        ctx.setPacketHandled(true);
     }
 
     public void sendTo(ServerPlayer player) {
-        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), this);
+        CelestialEquipments.HANDLER.toClientPlayer(this, player);
     }
 }

@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_reinforced_grip": {
+    "has_sakura_steel": {
       "conditions": {
         "items": [
           {
             "items": [
-              "celestial_equipments:reinforced_grip"
+              "celestial_core:sakura_steel"
             ]
           }
         ]
@@ -22,7 +22,7 @@
   },
   "requirements": [
     [
-      "has_reinforced_grip",
+      "has_sakura_steel",
       "has_the_recipe"
     ]
   ],

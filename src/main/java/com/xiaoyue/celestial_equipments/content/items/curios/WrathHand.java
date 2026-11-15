@@ -2,7 +2,7 @@ package com.xiaoyue.celestial_equipments.content.items.curios;
 
 import com.xiaoyue.celestial_core.content.generic.EntityIntData;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
-import com.xiaoyue.celestial_equipments.content.items.generic.BaseCurioItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.SimpleCurioItem;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
@@ -22,7 +22,7 @@ import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.List;
 
-public class WrathHand extends BaseCurioItem {
+public class WrathHand extends SimpleCurioItem {
     public static final String READY_ID = CelestialEquipments.loc("wrath_hand_ready").toString();
 
     public WrathHand(Properties properties) {
