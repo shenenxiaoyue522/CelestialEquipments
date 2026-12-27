@@ -26,7 +26,7 @@ public class ElvenBow extends UpgradeableBow implements IAttackConfig {
             "Elven Bow: Increased attack when the target is not wearing armor");
 
     @SubscribeTooltip(id = "elven_bow")
-    public static TooltipEntry tooltip = TooltipEntry.define("Damage increased by % when attacking unarmored targets");
+    public static TooltipEntry tooltip = TooltipEntry.define("Damage increased by %s when attacking unarmored targets");
 
     @Override
     public float getArrowSpeed(int lv) {
@@ -35,13 +35,13 @@ public class ElvenBow extends UpgradeableBow implements IAttackConfig {
 
     @Override
     public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * lv)));
+        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * (lv + 1))));
     }
 
     @Override
     public void onProjectileHurt(ItemStack stack, LivingEntity attacker, AttackCache cache, int lv) {
         if (EntityUtils.nullArmor(cache.getAttackTarget())) {
-            float toAdd = dmgConfig.floatValue() * lv;
+            float toAdd = dmgConfig.floatValue() * (lv + 1);
             cache.addHurtModifier(DamageModifier.multBase(toAdd));
         }
     }

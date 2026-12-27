@@ -1,0 +1,23 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "minecraft:stick"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "celestial_core:sakura_fragment"
+    },
+    {
+      "item": "minecraft:pink_petals"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:cherry_thorn",
+    "nbt": "{Damage:0}"
+  }
+}

@@ -40,10 +40,11 @@ public class SakuraBlade extends UpgradeableMelee {
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
         ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-        SimpleTridentEntity entity = new SimpleTridentEntity(pPlayer, pLevel, stack);
-        entity.setBaseDamage(pPlayer.getAttributeValue(Attributes.ATTACK_DAMAGE) * 2);
+        if (pLevel.isClientSide()) return InteractionResultHolder.success(stack);
+        SimpleTridentEntity entity = new SimpleTridentEntity(pPlayer, pLevel, stack.copyWithCount(1));
+        entity.setBaseDamage(pPlayer.getAttributeValue(Attributes.ATTACK_DAMAGE) * dmgConfig.get());
         entity.shootFromRotation(pPlayer, pPlayer.getXRot(), pPlayer.getYRot(), 0f, 5f, 0.85f);
-        pLevel.addFreshEntity(entity);
+        if (!pLevel.addFreshEntity(entity)) return InteractionResultHolder.fail(stack);
         stack.shrink(1);
         return InteractionResultHolder.success(stack);
     }

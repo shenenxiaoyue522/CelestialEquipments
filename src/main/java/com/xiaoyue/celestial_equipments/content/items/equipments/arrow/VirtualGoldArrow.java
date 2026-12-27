@@ -44,11 +44,14 @@ public class VirtualGoldArrow extends GenericArrowItem {
     }
 
     private static void onHitEntity(GenericArrowEntity arrow, Entity target) {
-        Entity entity = arrow.getOwner();
-        if (entity instanceof LivingEntity owner) {
-            float damage = (float)(target.isOnFire() ? arrow.getBaseDamage() * inFireDmgConfig.get() : arrow.getBaseDamage() * baseDmgConfig.get());
-            DelayUtils.schedule(CelestialEquipments.loc("virtual_gold_arrow"), 20, 10, () -> target.hurt(CCDamageTypes.magic(owner), damage));
-        }
-
+        var level = arrow.level();
+        if (level.isClientSide() || !(arrow.getOwner() instanceof LivingEntity owner)) return;
+        double factor = target.isOnFire() ? inFireDmgConfig.get() : baseDmgConfig.get();
+        float damage = (float) (arrow.getBaseDamage() * factor);
+        var id = CelestialEquipments.loc("virtual_gold_arrow_" + owner.getId() + "_" + target.getId());
+        DelayUtils.schedule(id, 20, 10, () -> {
+            if (!owner.isAlive() || !target.isAlive() || owner.level() != level || target.level() != level) return;
+            target.hurt(CCDamageTypes.magic(owner), damage);
+        });
     }
 }

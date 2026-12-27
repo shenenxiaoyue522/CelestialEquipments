@@ -46,7 +46,7 @@ public class SakuraBloom extends UpgradeableCrossbow {
         for (int i = 0; i < tooltips.size(); i++) {
             TooltipEntry tooltip = tooltips.get(i);
             if (i == 2) {
-                list.add(tooltip.withGray(TooltipEntry.per(1 + dmgGrowthConfig.get())));
+                list.add(tooltip.withGray(TooltipEntry.per(1 + dmgGrowthConfig.get() * lv)));
             } else {
                 list.add(tooltip.withGray());
             }
@@ -55,17 +55,15 @@ public class SakuraBloom extends UpgradeableCrossbow {
 
     @Override
     protected Projectile getCustomProjectile(LivingEntity shooter, InteractionHand hand, ItemStack crossbow, ItemStack ammo, Projectile origin) {
-        if (EquipmentUtils.getLevel(crossbow) >= 0) {
-            GenericArrowEntity arrow = createArrowFactory(shooter, crossbow);
-            arrow.setBow(crossbow);
-            arrow.setArrow(ammo);
-            return arrow;
-        }
-        return origin;
+        GenericArrowEntity arrow = createArrowFactory(shooter, crossbow);
+        arrow.setBow(crossbow);
+        arrow.setArrow(ammo);
+        return arrow;
     }
 
     public static GenericArrowEntity createArrowFactory(LivingEntity shooter, ItemStack crossbow) {
         Level level = shooter.level();
+        double factor = 1 + dmgGrowthConfig.get() * EquipmentUtils.getLevel(crossbow);
         ArrowDataBuilder builder = new ArrowDataBuilder().hitEntity((arrow, entity) -> {
             if (!(entity instanceof LivingEntity target)) return;
             Vec3 originalDirection = arrow.getDeltaMovement().normalize();
@@ -78,9 +76,9 @@ public class SakuraBloom extends UpgradeableCrossbow {
                 Vec3 spreadDirection = calculateForwardSpread(shooter, originalDirection, i);
                 float speed = (float) arrow.getDeltaMovement().length() * 0.8F;
                 spreadArrow.shoot(spreadDirection.x, spreadDirection.y, spreadDirection.z, speed, 3.0F);
-                spreadArrow.setBaseDamage(arrow.getBaseDamage() * (1 + 0.05 * EquipmentUtils.getLevel(crossbow)));
+                spreadArrow.setBaseDamage(arrow.getBaseDamage() * factor);
                 spreadArrow.pickup = AbstractArrow.Pickup.DISALLOWED;
-                spreadArrow.setPierceLevel((byte) 222);
+                spreadArrow.setPierceLevel(Byte.MAX_VALUE);
                 level.addFreshEntity(spreadArrow);
             }
         });

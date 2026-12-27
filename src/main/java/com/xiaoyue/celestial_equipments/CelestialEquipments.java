@@ -3,7 +3,10 @@ package com.xiaoyue.celestial_equipments;
 import com.mojang.logging.LogUtils;
 import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.RegistryEntry;
-import com.xiaoyue.celestial_equipments.content.library.network.*;
+import com.xiaoyue.celestial_equipments.content.library.network.AutoAttackPayload;
+import com.xiaoyue.celestial_equipments.content.library.network.CEFMenuSyncPayload;
+import com.xiaoyue.celestial_equipments.content.library.network.CEFMenuSyncResponsePayload;
+import com.xiaoyue.celestial_equipments.content.library.network.ClickEmptyPayload;
 import com.xiaoyue.celestial_equipments.data.*;
 import com.xiaoyue.celestial_equipments.events.CEAttackListener;
 import com.xiaoyue.celestial_equipments.register.*;
@@ -40,7 +43,6 @@ public class CelestialEquipments {
             e -> e.create(CEFMenuSyncPayload.class, NetworkDirection.PLAY_TO_SERVER),
             e -> e.create(AutoAttackPayload.class, NetworkDirection.PLAY_TO_SERVER),
             e -> e.create(ClickEmptyPayload.class, NetworkDirection.PLAY_TO_SERVER),
-            e -> e.create(WeaponArtAnimPayload.class, NetworkDirection.PLAY_TO_CLIENT),
             e -> e.create(CEFMenuSyncResponsePayload.class, NetworkDirection.PLAY_TO_CLIENT));
 
     public static final RegistryEntry<CreativeModeTab> TAB = EXTRA.buildCreativeTab("tab",

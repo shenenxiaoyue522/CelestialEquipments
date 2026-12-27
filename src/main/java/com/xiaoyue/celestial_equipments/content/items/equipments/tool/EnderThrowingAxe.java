@@ -53,12 +53,12 @@ public class EnderThrowingAxe extends GenericDiggerItem {
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player player, InteractionHand pUsedHand) {
         ItemStack stack = player.getItemInHand(pUsedHand);
         int lv = EquipmentUtils.getLevel(stack);
-        if (lv > 0 && cooldownReady(player)) {
+        if (!pLevel.isClientSide() && cooldownReady(player)) {
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(pUsedHand));
-            EnderThrowingAxeEntity thrownEntity = new EnderThrowingAxeEntity(player, pLevel, stack);
+            EnderThrowingAxeEntity thrownEntity = new EnderThrowingAxeEntity(player, pLevel, stack.copyWithCount(1));
             thrownEntity.setBaseDamage(player.getAttributeValue(Attributes.ATTACK_DAMAGE) * (1 + dmgConfig.get() * lv));
             thrownEntity.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, 5f, 1f);
-            pLevel.addFreshEntity(thrownEntity);
+            if (!pLevel.addFreshEntity(thrownEntity)) return InteractionResultHolder.fail(stack);
             stack.shrink(1);
             addCooldown(player, cooldownConfig.get() * 20);
         }

@@ -33,7 +33,7 @@ public class CrystalSword extends UpgradeableMelee {
     }
 
     public static double getChance(int lv) {
-        return Math.min(1.0, effectChanceConfig.get() * lv);
+        return Math.min(1.0, effectChanceConfig.get() * (lv + 1));
     }
 
     @Override
@@ -45,8 +45,8 @@ public class CrystalSword extends UpgradeableMelee {
     protected void attacked(ItemStack stack, LivingEntity target, LivingEntity attacker, int lv) {
         if (attacker.getRandom().nextDouble() <= getChance(lv)) {
             int toAdd = lv / 2;
-            EntityUtils.addEct(attacker, CCEffects.CRIT_RATE.get(), 100, toAdd - 1);
-            EntityUtils.addEct(attacker, CCEffects.CRIT_DAMAGE.get(), 100, toAdd - 1);
+            EntityUtils.addEct(attacker, CCEffects.CRIT_RATE.get(), 100, toAdd);
+            EntityUtils.addEct(attacker, CCEffects.CRIT_DAMAGE.get(), 100, toAdd);
         }
 
     }

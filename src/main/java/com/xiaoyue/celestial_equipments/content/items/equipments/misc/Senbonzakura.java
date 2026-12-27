@@ -4,8 +4,6 @@ import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import com.xiaoyue.celestial_equipments.content.entities.SakuraBladeEntity;
 import com.xiaoyue.celestial_equipments.content.library.ICelestialEquip;
-import com.xiaoyue.celestial_equipments.content.library.Momentum;
-import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
 import com.xiaoyue.celestial_invoker.invoker.config.value.DoubleConfigEntry;
@@ -45,10 +43,6 @@ public class Senbonzakura extends ICelestialEquip.Impl {
     public static IntConfigEntry cooldownConfig = IntConfigEntry.defineFromZero("Senbonzakura Cooldown Time",
             1, Integer.MAX_VALUE, "Senbonzakura: Cooldown time");
 
-    @ConfigHolderEntry(category = "misc")
-    public static IntConfigEntry momentumConfig = IntConfigEntry.define("Senbonzakura Momentum Cost",
-            10, 0, 1000, "Senbonzakura: Momentum cost per volley");
-
     @SubscribeTooltip(id = "senbonzakura")
     public static TooltipHolder tooltips = TooltipHolder.define(
             TooltipEntry.define("Right-click: Fire 5 knives straight ahead"),
@@ -66,34 +60,23 @@ public class Senbonzakura extends ICelestialEquip.Impl {
         list.add(tooltips.get(1).withGray(TooltipEntry.per(healConfig.get())));
         list.add(tooltips.get(2).withGray(TooltipEntry.per(dmgConfig.get())));
         list.add(cooldownTooltip.withGray(TooltipEntry.num(cooldownConfig.get())));
-        list.add(momentumCostTooltip.withGray(TooltipEntry.num(this.momentumCost())));
-    }
-
-    @Override
-    public int momentumCost() {
-        return momentumConfig.get();
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player player, InteractionHand pUsedHand) {
         ItemStack stack = player.getItemInHand(pUsedHand);
-        if (!pLevel.isClientSide() && cooldownReady(player) && hasMomentum(player)) {
+        if (!pLevel.isClientSide() && cooldownReady(player)) {
             for (int i = 0; i < 5; i++) {
-                SakuraBladeEntity entity = new SakuraBladeEntity(player, pLevel, CEItems.SAKURA_BLADE.asStack());
-                entity.setPos(player.getX(), player.getEyeY() - 0.1, player.getZ());
-                float spread = (i - (5 - 1) / 2f) * (35f / 5);
+                SakuraBladeEntity entity = new SakuraBladeEntity(player);
+                float spread = (i - 2) * 7f;
                 entity.shootFromRotation(player, player.getXRot(), player.getYRot() + spread, 0f, 5f, 0f);
                 pLevel.addFreshEntity(entity);
             }
             if (!player.getAbilities().instabuild) {
                 stack.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(pUsedHand));
             }
-            consumeMomentum(player);
             addCooldown(player, cooldownConfig.get() * 20);
             return InteractionResultHolder.success(stack);
-        }
-        if (!pLevel.isClientSide() && cooldownReady(player) && !hasMomentum(player)) {
-            Momentum.warnNotEnough(player);
         }
         return InteractionResultHolder.fail(stack);
     }

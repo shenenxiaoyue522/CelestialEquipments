@@ -28,13 +28,11 @@ public class FrozenInvasion extends UpgradeableBow implements IAttackConfig {
 
     @Override
     public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.num(frozenTimeConfig.get() / 20)));
+        list.add(tooltip.withGray(TooltipEntry.num(frozenTimeConfig.get() / 20f)));
     }
 
     @Override
     public void onProjectileHurt(ItemStack stack, LivingEntity attacker, AttackCache cache, int lv) {
-        if (lv > 0) {
-            cache.getAttackTarget().setTicksFrozen(frozenTimeConfig.get());
-        }
+        cache.getAttackTarget().setTicksFrozen(frozenTimeConfig.get());
     }
 }

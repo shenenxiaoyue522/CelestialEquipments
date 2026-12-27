@@ -17,7 +17,12 @@ import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -49,44 +54,68 @@ public class ForgeRecipeCategory extends BaseRecipeCategory<CEForgeRecipe, Forge
         return CEForgeTableScreen.TITLE;
     }
 
+    private static Ingredient resolveInput(CEForgeRecipe recipe) {
+        Ingredient input = recipe.input;
+        if (input != null && !input.isEmpty()) {
+            return input;
+        }
+        if (recipe.inputTag != null) {
+            Optional<HolderSet.Named<Item>> tag = BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, recipe.inputTag));
+            if (tag.isPresent()) {
+                List<ItemStack> stacks = new ArrayList<>();
+                for (var holder : tag.get()) {
+                    stacks.add(new ItemStack(holder));
+                }
+                Ingredient fromTag = Ingredient.of(stacks.stream());
+                if (!fromTag.isEmpty()) {
+                    return fromTag;
+                }
+            }
+        }
+        return input == null ? Ingredient.EMPTY : input;
+    }
+
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, CEForgeRecipe recipe, IFocusGroup group) {
-        Ingredient input = recipe.input;
-        Ingredient output = Ingredient.of(recipe.output);
-        Optional<IFocus<ItemStack>> first = group.getItemStackFocuses(RecipeIngredientRole.INPUT).findFirst();
+        Ingredient input = resolveInput(recipe);
+        Ingredient output = recipe.isUpgrade ? Ingredient.EMPTY : Ingredient.of(recipe.output);
         if (recipe.isUpgrade) {
+            if (group.getItemStackFocuses(RecipeIngredientRole.OUTPUT).findFirst().isPresent()) {
+                return;
+            }
+            Optional<IFocus<ItemStack>> first = group.getItemStackFocuses(RecipeIngredientRole.INPUT).findFirst();
             if (first.isPresent()) {
                 if (first.get().getTypedValue().getIngredient().is(CETagGen.NOT_UPGRADEABLE)) {
                     return;
                 }
-            }
-            if (group.getItemStackFocuses(RecipeIngredientRole.OUTPUT).findFirst().isPresent()) {
-                return;
-            }
-            List<ItemStack> stacks = new ArrayList<>();
-            if (first.isPresent()) {
                 ItemStack stack = first.get().getTypedValue().getIngredient().copy();
-                input = Ingredient.of(first.get().getTypedValue().getIngredient());
-                if (!stack.is(CEBlocks.ASSEMBLY_TABLE.asItem()) && recipe.levelCondition >= EquipmentUtils.getLevel(stack)) {
-                    EquipmentUtils.upLevel(stack);
-                    output = Ingredient.of(stack);
+                int level = EquipmentUtils.getLevel(stack);
+                CelestialEquipments.LOGGER.debug("JEI upgrade recipe {} with focused {} (level {}, condition {})",
+                        recipe.getId(), stack.getDescriptionId(), level, recipe.levelCondition);
+                if (input.test(stack) && recipe.canUpgrade(stack)) {
+                    input = Ingredient.of(stack);
+                    ItemStack copy = stack.copy();
+                    EquipmentUtils.upLevel(copy);
+                    output = Ingredient.of(copy);
                 }
             } else {
-                for (ItemStack stack : recipe.input.getItems()) {
+                List<ItemStack> stacks = new ArrayList<>();
+                for (ItemStack stack : input.getItems()) {
                     ItemStack copy = stack.copy();
-                    if (recipe.levelCondition > EquipmentUtils.getLevel(copy)) {
+                    if (recipe.canUpgrade(copy)) {
                         EquipmentUtils.upLevel(copy);
                         stacks.add(copy);
                     }
                 }
                 output = Ingredient.of(stacks.stream());
             }
-            if (output.isEmpty()) {
-                return;
-            }
+        }
+        if (!output.isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 138, 21)
                     .setSlotName("output")
                     .addIngredients(output);
+        }
+        if (recipe.isUpgrade) {
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 138, 3)
                     .setSlotName("upgradeable").addItemStack(Items.COMPASS.getDefaultInstance())
                     .addTooltipCallback((view, list) -> {
@@ -97,10 +126,6 @@ public class ForgeRecipeCategory extends BaseRecipeCategory<CEForgeRecipe, Forge
                         }
                         list.add(Component.empty());
                     });
-        } else {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 138, 21)
-                    .setSlotName("output")
-                    .addItemStack(recipe.output);
         }
         builder.addSlot(RecipeIngredientRole.INPUT, 11, 21)
                 .setSlotName("input")

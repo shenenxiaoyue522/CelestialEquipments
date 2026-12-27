@@ -3,6 +3,7 @@
   "input": {
     "tag": "celestial_equipments:upgradeable_tridents"
   },
+  "inputTag": "celestial_equipments:upgradeable_tridents",
   "isUpgrade": true,
   "levelCondition": 20,
   "materials": [

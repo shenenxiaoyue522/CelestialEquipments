@@ -33,12 +33,12 @@ public class BloodBinding extends UpgradeableMelee implements IAttackConfig {
 
     @Override
     public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.per(healConfig.get() * lv)));
+        list.add(tooltip.withGray(TooltipEntry.per(healConfig.get() * (lv + 1))));
     }
 
     public static void onMeleeKill(ItemStack stack, LivingEntity attacker) {
         int lv = EquipmentUtils.getLevel(stack);
-        float heal = healConfig.floatValue() * lv * (attacker.getMaxHealth() - attacker.getHealth());
+        float heal = healConfig.floatValue() * (lv + 1) * (attacker.getMaxHealth() - attacker.getHealth());
         attacker.heal(heal);
     }
 }

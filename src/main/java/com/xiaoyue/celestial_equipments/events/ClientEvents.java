@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FogType;
@@ -65,8 +66,9 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) return;
+        if (mc.player == null || mc.screen != null || !(mc.crosshairPickEntity instanceof LivingEntity)) return;
         if (mc.options.keyAttack.isDown() && EntityUtils.isFullCharged(mc.player) && EquipmentUtils.hasCurio(mc.player, CEItems.TALOS_BRACER.get())) {
             CelestialEquipments.HANDLER.toServer(new AutoAttackPayload());
             mc.player.swing(InteractionHand.MAIN_HAND);

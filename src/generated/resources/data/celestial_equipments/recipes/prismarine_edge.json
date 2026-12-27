@@ -1,0 +1,23 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "celestial_equipments:reinforced_grip"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "celestial_core:ocean_ingot"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:prismarine_edge",
+    "nbt": "{Damage:0}"
+  }
+}

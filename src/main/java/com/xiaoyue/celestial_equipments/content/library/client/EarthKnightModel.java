@@ -34,14 +34,18 @@ public class EarthKnightModel extends HumanoidModel<LivingEntity> {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create()
+        partdefinition.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(2, 2).addBox(-4.6F, -8.6F, -4.6F, 9.0F, 9.0F, 9.0F, new CubeDeformation(0.0F))
-                .texOffs(68, 58).addBox(-5.1F, -4.7F, -4.8F, 4.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(80, 58).addBox(1.4F, -4.7F, -4.8F, 4.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(92, 58).addBox(-5.1F, -4.7F, -4.6F, 4.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(104, 58).addBox(1.4F, -4.7F, -4.6F, 4.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(2, 47).addBox(-5.6F, -11.7F, -4.7F, 11.0F, 8.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(28, 47).addBox(-5.6F, -11.7F, -4.6F, 11.0F, 8.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
+                .texOffs(68, 58).addBox(-5.25F, -4.81F, -4.86F, 4.0F, 5.75F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(80, 58).addBox(1.25F, -4.81F, -4.86F, 4.0F, 5.75F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(2, 47).addBox(-5.5F, -11.45F, -4.78F, 11.0F, 7.6F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(3, 72).addBox(-1.42F, -10.93F, -4.66F, 2.84F, 3.18F, 1.84F, new CubeDeformation(0.0F))
+                .texOffs(16, 72).addBox(-5.41F, -11.25F, -4.69F, 0.83F, 3.59F, 1.45F, new CubeDeformation(0.0F))
+                .texOffs(24, 72).addBox(-5.31F, -9.1F, -4.61F, 2.46F, 2.6F, 1.28F, new CubeDeformation(0.0F))
+                .texOffs(35, 72).addBox(-4.96F, -4.45F, -4.75F, 1.52F, 5.26F, 1.8F, new CubeDeformation(0.0F))
+                .texOffs(45, 72).addBox(4.58F, -11.25F, -4.69F, 0.83F, 3.59F, 1.45F, new CubeDeformation(0.0F))
+                .texOffs(53, 72).addBox(2.85F, -9.1F, -4.61F, 2.46F, 2.6F, 1.28F, new CubeDeformation(0.0F))
+                .texOffs(64, 72).addBox(3.44F, -4.45F, -4.75F, 1.52F, 5.26F, 1.8F, new CubeDeformation(0.0F)), PartPose.ZERO);
 
         partdefinition.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
         PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);

@@ -44,7 +44,7 @@ public class PolarShadow extends UpgradeableBow {
     public void onUseTick(Level level, LivingEntity shooter, ItemStack bow, int missTime) {
         int lv = EquipmentUtils.getLevel(bow);
         float pull = this.getBowPowerForTime(lv, this.getUseDuration(bow) - missTime);
-        if (lv > 0 && pull == 1f && shooter instanceof Player player) {
+        if (pull == 1f && shooter instanceof Player player) {
             InteractionHand hand = player.getUsedItemHand();
             player.stopUsingItem();
             bow.releaseUsing(player.level(), player, 0);

@@ -2,12 +2,14 @@ package com.xiaoyue.celestial_equipments.content.items.generic;
 
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
+import com.xiaoyue.celestial_equipments.content.library.IAttackConfig;
 import com.xiaoyue.celestial_equipments.content.library.ICelestialEquip;
 import com.xiaoyue.celestial_equipments.content.library.type.BowType;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.content.generic.item.CelestialBowItem;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.SubscribeTooltip;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipEntry;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +27,7 @@ import java.util.List;
 public class UpgradeableBow extends CelestialBowItem implements ICelestialEquip {
 
     public static final List<UpgradeableBow> BOWS = new ArrayList<>();
+    private static final String SHOT_BOW = "CelestialEquipments_Bow";
     public final BowType type;
 
     public UpgradeableBow(int durability, BowType type) {
@@ -91,7 +94,15 @@ public class UpgradeableBow extends CelestialBowItem implements ICelestialEquip 
         int lv = EquipmentUtils.getLevel(bow);
         arrow.setBaseDamage(arrow.getBaseDamage() + type.getAttack(lv, getAttack(lv)));
         arrow.setDeltaMovement(arrow.getDeltaMovement().scale(type.getArrowSpeed(getArrowSpeed(lv))));
+        if (this instanceof IAttackConfig) {
+            arrow.getPersistentData().put(SHOT_BOW, bow.save(new CompoundTag()));
+        }
         this.onConfigShoot(bow, shooter, arrowItem, arrow, pull, lv);
+    }
+
+    public static ItemStack getShotBow(AbstractArrow arrow) {
+        var tag = arrow.getPersistentData();
+        return tag.contains(SHOT_BOW) ? ItemStack.of(tag.getCompound(SHOT_BOW)) : ItemStack.EMPTY;
     }
 
     protected void onConfigShoot(ItemStack bow, Player shooter, ArrowItem arrowItem, AbstractArrow arrow, float pull, int lv) {

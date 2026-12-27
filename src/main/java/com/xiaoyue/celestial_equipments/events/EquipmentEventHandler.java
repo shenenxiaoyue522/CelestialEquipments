@@ -11,8 +11,6 @@ import com.xiaoyue.celestial_equipments.content.library.network.ClickEmptyPayloa
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.event.api.LivingHealthChangeEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -33,9 +31,9 @@ public class EquipmentEventHandler {
         Player player = event.getAttackingPlayer();
         if (player != null) {
             ItemStack stack = player.getMainHandItem();
-            int lv = EquipmentUtils.getLevel(stack);
             if (stack.is(CEItems.AVARICE_BLADE.get())) {
-                event.setDroppedExperience((int) (event.getDroppedExperience() * (1f + AvariceBlade.expBonusConfig.get() * (float)lv)));
+                int exp = event.getDroppedExperience();
+                event.setDroppedExperience(exp + AvariceBlade.extraExp(stack, exp, player.getRandom()));
             }
         }
     }
@@ -65,9 +63,8 @@ public class EquipmentEventHandler {
 
     @SubscribeEvent
     public static void leftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-        Player player = event.getEntity();
-        if (EquipmentUtils.hasCurio(player, CEItems.LIGHT_OF_DAWN.get())) {
-            LightOfDawn.onLeftClick(player);
+        if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START) {
+            LightOfDawn.onLeftClick(event.getEntity());
         }
     }
 
@@ -76,7 +73,6 @@ public class EquipmentEventHandler {
         Player player = event.getEntity();
         if (EquipmentUtils.hasCurio(player, CEItems.LIGHT_OF_DAWN.get())) {
             CelestialEquipments.HANDLER.toServer(new ClickEmptyPayload(false));
-            player.level().playSound(null, player.getOnPos(), SoundEvents.SHULKER_SHOOT, SoundSource.PLAYERS);
         }
     }
 }

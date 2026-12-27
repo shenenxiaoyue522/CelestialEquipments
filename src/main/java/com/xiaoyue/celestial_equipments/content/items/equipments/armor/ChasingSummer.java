@@ -2,6 +2,8 @@ package com.xiaoyue.celestial_equipments.content.items.equipments.armor;
 
 import com.xiaoyue.celestial_core.utils.EntityUtils;
 import com.xiaoyue.celestial_equipments.content.items.generic.GenericArmorItem;
+import com.xiaoyue.celestial_equipments.content.library.client.CEModelLayers;
+import com.xiaoyue.celestial_equipments.content.library.client.ChasingSummerModel;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_invoker.content.common.entry.ArmorMate;
 import com.xiaoyue.celestial_invoker.content.common.entry.ArmorSetEntry;
@@ -11,6 +13,8 @@ import com.xiaoyue.celestial_invoker.invoker.tooltip.SubscribeTooltip;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipEntry;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipHolder;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
@@ -19,10 +23,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class ChasingSummer extends GenericArmorItem {
     public static final ArmorMate MATE = ArmorMate.builder().durability(22).defense(new int[]{3, 4, 6, 3}).enchant(24).build();
@@ -75,7 +82,17 @@ public class ChasingSummer extends GenericArmorItem {
 
     @Override
     public @Nullable String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-        return EMPTY_MODEL_TEX;
+        return "celestial_equipments:textures/models/armor/chasing_summer_armor.png";
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new IClientItemExtensions() {
+            @Override
+            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+                return new ChasingSummerModel(slot, Minecraft.getInstance().getEntityModels().bakeLayer(CEModelLayers.CHASING_SUMMER_ARMOR_LAYER));
+            }
+        });
     }
 
     @Override

@@ -37,10 +37,7 @@ public class OceanTide extends UpgradeableTrident {
 
     @Override
     public void onFullCharge(Level pLevel, Player player, ItemStack pStack, int riptide) {
-        int lv = EquipmentUtils.getLevel(pStack);
-        if (lv > 0) {
-            useRiptide(player, 1 + riptide);
-        }
+        useRiptide(player, 1 + riptide);
         super.onFullCharge(pLevel, player, pStack, riptide);
     }
 

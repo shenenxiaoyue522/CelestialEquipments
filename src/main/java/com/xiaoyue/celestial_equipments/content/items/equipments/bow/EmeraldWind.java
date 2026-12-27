@@ -46,7 +46,7 @@ public class EmeraldWind extends UpgradeableBow {
 
     @Override
     protected void modify(EquipmentSlot slot, ItemStack stack, int lv, boolean selected, Multimap<Attribute, AttributeModifier> modify) {
-        if (lv >= 2 && selected) {
+        if (selected) {
             AttributeAdder.builder().attr(Attributes.LUCK).nameWithUUID(CelestialEquipments.loc("emerald_wind"))
                     .value(luckConfig.get()).toMap(modify);
         }
@@ -55,17 +55,13 @@ public class EmeraldWind extends UpgradeableBow {
     @Override
     protected void onConfigShoot(ItemStack bow, Player shooter, ArrowItem arrowItem, AbstractArrow arrow, float pull, int lv) {
         ItemStack ammo = shooter.getProjectile(bow);
-        if (lv > 0) {
-            for(int i = 0; i < 2; ++i) {
-                AbstractArrow otherArrow = arrowItem.createArrow(shooter.level(), ammo, shooter);
-                otherArrow.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0f, pull * (3.0f - Math.abs(i)), 1f);
-                otherArrow.setDeltaMovement(otherArrow.getDeltaMovement().add(0f, 0.15 * i, 0f));
-                if (i != 0) {
-                    otherArrow.setPos(otherArrow.getX(), otherArrow.getY() + 0.025f, otherArrow.getZ());
-                    otherArrow.pickup = Pickup.CREATIVE_ONLY;
-                }
-                shooter.level().addFreshEntity(otherArrow);
-            }
+        for (int i = 0; i < 2; i++) {
+            AbstractArrow otherArrow = arrowItem.createArrow(shooter.level(), ammo, shooter);
+            otherArrow.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0f, pull * (3.0f - i), 1f);
+            otherArrow.setDeltaMovement(otherArrow.getDeltaMovement().add(0f, 0.15 * i, 0f));
+            otherArrow.setPos(otherArrow.getX(), otherArrow.getY() + 0.025f * i, otherArrow.getZ());
+            otherArrow.pickup = Pickup.CREATIVE_ONLY;
+            shooter.level().addFreshEntity(otherArrow);
         }
     }
 }

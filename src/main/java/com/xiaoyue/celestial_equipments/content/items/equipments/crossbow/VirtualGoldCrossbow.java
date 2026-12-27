@@ -5,7 +5,6 @@ import com.google.common.collect.Multimap;
 import com.xiaoyue.celestial_core.register.CCAttributes;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
 import com.xiaoyue.celestial_equipments.content.items.generic.UpgradeableCrossbow;
-import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.content.common.entry.AttributeAdder;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
 import com.xiaoyue.celestial_invoker.invoker.config.value.DoubleConfigEntry;
@@ -13,6 +12,7 @@ import com.xiaoyue.celestial_invoker.invoker.tooltip.SubscribeTooltip;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipEntry;
 import com.xiaoyue.celestial_invoker.invoker.tooltip.TooltipHolder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -55,8 +55,8 @@ public class VirtualGoldCrossbow extends UpgradeableCrossbow {
     public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) {
         if (pEntity instanceof Player player && pIsSelected) {
             int multishot = pStack.getEnchantmentLevel(Enchantments.MULTISHOT);
-            if (isCharged(pStack) && multishot > 0 && EquipmentUtils.getLevel(pStack) > 0) {
-                use(pLevel, player, player.getUsedItemHand());
+            if (isCharged(pStack) && multishot > 0) {
+                use(pLevel, player, InteractionHand.MAIN_HAND);
             }
         }
     }
@@ -64,7 +64,7 @@ public class VirtualGoldCrossbow extends UpgradeableCrossbow {
     @Override
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
         Multimap<Attribute, AttributeModifier> map = LinkedHashMultimap.create();
-        if (slot.equals(EquipmentSlot.MAINHAND) && EquipmentUtils.getLevel(stack) > 0) {
+        if (slot.equals(EquipmentSlot.MAINHAND)) {
             int piercing = stack.getEnchantmentLevel(Enchantments.PIERCING);
             AttributeAdder.builder().attr(CCAttributes.ARMOR_PENETRATION.get()).nameWithUUID(CelestialEquipments.loc("virtual_gold_crossbow"))
                     .value(piercing * penetrationConfig.get()).toMap(map);
@@ -74,7 +74,7 @@ public class VirtualGoldCrossbow extends UpgradeableCrossbow {
 
     @Override
     protected int getChargeTime(ItemStack crossbow) {
-        if (crossbow.getEnchantmentLevel(Enchantments.QUICK_CHARGE) > 0 && EquipmentUtils.getLevel(crossbow) > 0) {
+        if (crossbow.getEnchantmentLevel(Enchantments.QUICK_CHARGE) > 0) {
             return 5;
         }
         return super.getChargeTime(crossbow);

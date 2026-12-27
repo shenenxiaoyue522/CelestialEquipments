@@ -41,15 +41,15 @@ public class AbyssWhisper extends UpgradeableMelee implements IAttackConfig {
 
     @Override
     public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * lv)));
+        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * (lv + 1))));
         list.add(cooldownTooltip.withGray(TooltipEntry.num(cooldownConfig.get())));
     }
 
     @Override
     public void onMeleeHurt(ItemStack stack, LivingEntity attacker, AttackCache cache, int lv) {
         LivingEntity target = cache.getAttackTarget();
-        if (this.cooldownReady(attacker) && lv > 0) {
-            float extraDamage = cache.getPreDamage() * dmgConfig.floatValue() * (float) lv;
+        if (this.cooldownReady(attacker)) {
+            float extraDamage = cache.getPreDamage() * dmgConfig.floatValue() * (lv + 1);
             GeneralEventHandler.schedule(() -> target.hurt(CCDamageTypes.abyss(attacker), extraDamage));
             this.addCooldown(attacker, cooldownConfig.get() * 20);
         }

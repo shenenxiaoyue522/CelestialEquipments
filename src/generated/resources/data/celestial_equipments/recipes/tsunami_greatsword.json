@@ -1,0 +1,26 @@
+{
+  "type": "celestial_equipments:forge_recipe",
+  "input": {
+    "item": "celestial_equipments:reinforced_grip"
+  },
+  "isUpgrade": false,
+  "levelCondition": -1,
+  "materials": [
+    {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    {
+      "item": "celestial_core:ocean_essence"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:sponge"
+    }
+  ],
+  "output": {
+    "item": "celestial_equipments:tsunami_greatsword",
+    "nbt": "{Damage:0}"
+  }
+}

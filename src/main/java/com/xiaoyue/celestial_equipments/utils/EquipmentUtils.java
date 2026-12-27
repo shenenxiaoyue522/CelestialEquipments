@@ -67,7 +67,8 @@ public class EquipmentUtils {
     }
 
     public static int getLevel(ItemStack stack) {
-        return stack.getItem() instanceof ICelestialEquip ? stack.getOrCreateTag().getInt(LEVEL) : 0;
+        var tag = stack.getTag();
+        return tag != null && stack.getItem() instanceof ICelestialEquip ? tag.getInt(LEVEL) : 0;
     }
 
     public static void addLevel(ItemStack stack) {
@@ -78,7 +79,8 @@ public class EquipmentUtils {
     }
 
     public static int getExp(ItemStack stack) {
-        return stack.getItem() instanceof ICelestialEquip ? stack.getOrCreateTag().getInt(EXP) : 0;
+        var tag = stack.getTag();
+        return tag != null && stack.getItem() instanceof ICelestialEquip ? tag.getInt(EXP) : 0;
     }
 
     public static void addExp(ItemStack stack, int amount) {
@@ -106,8 +108,7 @@ public class EquipmentUtils {
     @Nullable
     public static SlotResult getCurio(LivingEntity entity, Item item) {
         var opt = CuriosApi.getCuriosInventory(entity).resolve();
-        return opt.map(handler ->
-                handler.findFirstCurio(item).isPresent() ? handler.findFirstCurio(item).get() : null).orElse(null);
+        return opt.flatMap(handler -> handler.findFirstCurio(item)).orElse(null);
     }
 
     public static boolean hasCurio(LivingEntity entity, Item item) {

@@ -1,10 +1,7 @@
 package com.xiaoyue.celestial_equipments.content.items.generic;
 
 import com.xiaoyue.celestial_equipments.content.library.ICelestialEquip;
-import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
-import com.xiaoyue.celestial_invoker.content.client.helper.ClientHelper;
 import com.xiaoyue.celestial_invoker.content.generic.item.CelestialArmorItem;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorMaterial;
@@ -29,24 +26,8 @@ public class GenericArmorItem extends CelestialArmorItem implements ICelestialEq
     }
 
     @Override
-    public void addBaseTooltips(ItemStack stack, List<Component> list, boolean singleLevel) {
-        list.add(Component.empty());
-        if (!singleLevel) {
-            if (ClientHelper.hasShiftDown()) {
-                list.add(shiftDownTooltip.withGray(Component.literal("SHIFT").withStyle(ChatFormatting.YELLOW)));
-            } else {
-                EquipmentUtils.addExpTooltips(list, stack);
-                if (EquipmentUtils.getLevel(stack) > 0) {
-                    this.addTooltips(stack, list, 0);
-                }
-            }
-        } else {
-            this.addTooltips(stack, list, 0);
-        }
-        if (!this.isEnabled()) {
-            list.add(Component.empty());
-            list.add(itemBanTooltip.withGray());
-        }
+    public boolean requiredShiftDown() {
+        return false;
     }
 
     @Override

@@ -11,4 +11,10 @@ public class CEModelLayers {
     public static final ModelLayerLocation EARTH_KNIGHT_ARMOR_LAYER =
             new ModelLayerLocation(CelestialEquipments.loc("earth_knight_armor"), "main");
 
+    public static final ModelLayerLocation CHASING_SUMMER_ARMOR_LAYER =
+            new ModelLayerLocation(CelestialEquipments.loc("chasing_summer_armor"), "main");
+
+    public static final ModelLayerLocation MORTAL_SHADOW_ARMOR_LAYER =
+            new ModelLayerLocation(CelestialEquipments.loc("mortal_shadow_armor"), "main");
+
 }

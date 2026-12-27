@@ -3,6 +3,7 @@
   "input": {
     "tag": "celestial_equipments:upgradeable_melee"
   },
+  "inputTag": "celestial_equipments:upgradeable_melee",
   "isUpgrade": true,
   "levelCondition": 20,
   "materials": [

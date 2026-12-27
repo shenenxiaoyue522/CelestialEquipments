@@ -181,7 +181,9 @@ public class IridescentBadge extends SimpleCurioItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> list, TooltipFlag flag) {
         list.add(tooltips.get(0).withGray());
-        list.add(Component.empty());
+        if (!countDyes(stack).isEmpty()) {
+            list.add(Component.empty());
+        }
         countDyes(stack).forEach((entry, count) -> {
             Component name = new ItemStack(DyeItem.byColor(entry.getColor())).getHoverName();
             Component target = attributeName(entry);

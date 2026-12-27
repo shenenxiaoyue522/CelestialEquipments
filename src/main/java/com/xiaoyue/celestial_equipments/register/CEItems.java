@@ -13,15 +13,9 @@ import com.xiaoyue.celestial_equipments.content.items.curios.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.armor.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.arrow.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.bow.*;
-import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.GlintstoneResonance;
-import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.SakuraBloom;
-import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.SonicCrossbow;
-import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.VirtualGoldCrossbow;
+import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.melee.*;
-import com.xiaoyue.celestial_equipments.content.items.equipments.misc.AbyssSacrificeDagger;
-import com.xiaoyue.celestial_equipments.content.items.equipments.misc.BubblingScepter;
-import com.xiaoyue.celestial_equipments.content.items.equipments.misc.ResonantRuinDagger;
-import com.xiaoyue.celestial_equipments.content.items.equipments.misc.Senbonzakura;
+import com.xiaoyue.celestial_equipments.content.items.equipments.misc.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.tool.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.trident.AbyssalDisaster;
 import com.xiaoyue.celestial_equipments.content.items.equipments.trident.OceanTide;
@@ -72,13 +66,29 @@ public class CEItems {
 
     public static final ItemEntry<Senbonzakura> SENBONZAKURA = misc("senbonzakura", Senbonzakura::new);
     public static final ItemEntry<BubblingScepter> BUBBLING_SCEPTER = misc("bubbling_scepter", BubblingScepter::new);
+    public static final ItemEntry<QingmingSwordCase> QINGMING_SWORD_CASE = misc("qingming_sword_case", QingmingSwordCase::new);
+    public static final ItemEntry<GlintstoneScythe> GLINTSTONE_SCYTHE = melee("glintstone_scythe", GlintstoneScythe::new);
 
+    public static final ItemEntry<CherryThorn> CHERRY_THORN = melee("cherry_thorn", CherryThorn::new);
     public static final ItemEntry<SakuraBlade> SAKURA_BLADE = melee("sakura_blade", SakuraBlade::new);
+    public static final ItemEntry<SakuraEdge> SAKURA_EDGE = melee("sakura_edge", SakuraEdge::new);
+    public static final ItemEntry<FallenSakura> FALLEN_SAKURA = melee("fallen_sakura", FallenSakura::new);
+    public static final ItemEntry<PetalReaper> PETAL_REAPER = melee("petal_reaper", PetalReaper::new);
+    public static final ItemEntry<TideFang> TIDE_FANG = melee("tide_fang", TideFang::new);
+    public static final ItemEntry<CoralEdge> CORAL_EDGE = melee("coral_edge", CoralEdge::new);
+    public static final ItemEntry<RiptideBlade> RIPTIDE_BLADE = melee("riptide_blade", RiptideBlade::new);
+    public static final ItemEntry<PrismarineEdge> PRISMARINE_EDGE = melee("prismarine_edge", PrismarineEdge::new);
+    public static final ItemEntry<TsunamiGreatsword> TSUNAMI_GREATSWORD = melee("tsunami_greatsword", TsunamiGreatsword::new);
+    public static final ItemEntry<VirtualGoldDagger> VIRTUAL_GOLD_DAGGER = melee("virtual_gold_dagger", VirtualGoldDagger::new);
+    public static final ItemEntry<VirtualGoldSaber> VIRTUAL_GOLD_SABER = melee("virtual_gold_saber", VirtualGoldSaber::new);
+    public static final ItemEntry<VirtualGoldLongsword> VIRTUAL_GOLD_LONGSWORD = melee("virtual_gold_longsword", VirtualGoldLongsword::new);
+    public static final ItemEntry<VirtualGoldGreatsword> VIRTUAL_GOLD_GREATSWORD = melee("virtual_gold_greatsword", VirtualGoldGreatsword::new);
     public static final ItemEntry<DeceitfulBlade> DECEITFUL_BLADE = melee("deceitful_blade", DeceitfulBlade::new);
     public static final ItemEntry<ResonantRuinDagger> RESONANT_RUIN_DAGGER = melee("resonant_ruin_dagger", ResonantRuinDagger::new);
     public static final ItemEntry<AbyssSacrificeDagger> ABYSS_SACRIFICE_DAGGER = melee("abyss_sacrifice_dagger", AbyssSacrificeDagger::new);
     public static final ItemEntry<BlankingDagger> BLANKING_DAGGER = melee("blanking_dagger", BlankingDagger::new);
     public static final ItemEntry<JazzDagger> JAZZ_DAGGER = melee("jazz_dagger", JazzDagger::new);
+    public static final ItemEntry<PastPhantom> PAST_PHANTOM = melee("past_phantom", PastPhantom::new);
     public static final ItemEntry<UndeadSword> UNDEAD_SWORD = melee("undead_sword", UndeadSword::new);
     public static final ItemEntry<BloodclotSword> BLOODCLOT_SWORD = melee("bloodclot_sword", BloodclotSword::new);
     public static final ItemEntry<AbyssWhisper> ABYSS_WHISPER = melee("abyss_whisper", AbyssWhisper::new);
@@ -90,7 +100,6 @@ public class CEItems {
     public static final ItemEntry<HeavenGift> HEAVEN_GIFT = melee("heaven_gift", HeavenGift::new);
     public static final ItemEntry<AvariceBlade> AVARICE_BLADE = melee("avarice_blade", AvariceBlade::new);
     public static final ItemEntry<TerraBroadsword> TERRA_BROADSWORD = melee("terra_broadsword", TerraBroadsword::new);
-    public static final ItemEntry<GlintstoneScythe> GLINTSTONE_SCYTHE = melee("glintstone_scythe", GlintstoneScythe::new);
 
     public static final ItemEntry<ElvenBow> ELVEN_BOW = bow("elven_bow", ElvenBow::new);
     public static final ItemEntry<SunFlame> SUN_FLAME = bow("sun_flame", SunFlame::new);
@@ -105,6 +114,7 @@ public class CEItems {
     public static final ItemEntry<VirtualGoldCrossbow> VIRTUAL_GOLD_CROSSBOW = crossbow("virtual_gold_crossbow", VirtualGoldCrossbow::new);
     public static final ItemEntry<SonicCrossbow> SONIC_CROSSBOW = crossbow("sonic_crossbow", SonicCrossbow::new);
     public static final ItemEntry<GlintstoneResonance> GLINTSTONE_RESONANCE = crossbow("glintstone_resonance", GlintstoneResonance::new);
+    public static final ItemEntry<FutureVoice> FUTURE_VOICE = crossbow("future_voice", FutureVoice::new);
 
     public static final ItemEntry<OceanTide> OCEAN_TIDE = trident("ocean_tide", OceanTide::new);
     public static final ItemEntry<PoseidonWrath> POSEIDON_WRATH = trident("poseidon_wrath", PoseidonWrath::new);
@@ -213,8 +223,14 @@ public class CEItems {
 
     public static <T extends Item> ItemEntry<T> crossbow(String id, NonNullSupplier<T> factory) {
         ALL_EQUIPMENTS.add(id);
-        return REGISTRATE.item(id, p -> factory.get()).model(ItemModelHelper::createCrossbowModel)
-                .tag(CETagGen.UPGRADEABLE_RANGED).register();
+        return REGISTRATE.item(id, p -> factory.get()).model((ctx, pvd) -> {
+            ItemModelHelper.createCrossbowModel(ctx, pvd);
+            if (ctx.get() instanceof FutureVoice) {
+                String path = "item/crossbow/" + ctx.getName() + "/crossbow_leek";
+                var leek = pvd.withExistingParent(path, "minecraft:crossbow").texture("layer0", pvd.modLoc(path));
+                pvd.getBuilder(ctx.getName()).override().predicate(pvd.modLoc("leek"), 1).model(leek).end();
+            }
+        }).tag(CETagGen.UPGRADEABLE_RANGED).register();
     }
 
     public static <T extends Item> ItemEntry<T> trident(String id, NonNullSupplier<T> factory) {

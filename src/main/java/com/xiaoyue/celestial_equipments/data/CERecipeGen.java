@@ -119,10 +119,57 @@ public class CERecipeGen {
                 .material(CCItems.OCEAN_INGOT).material(CCItems.OCEAN_ESSENCE).material(Items.HEART_OF_THE_SEA)
                 .material(Items.PRISMARINE_CRYSTALS)::unlockedBy, CCItems.OCEAN_INGOT.get())
                 .save(pvd, getID(CEItems.BUBBLING_SCEPTER));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.GEAR_ESSENCE_PLATE.get(), CEItems.QINGMING_SWORD_CASE.asStack())
+                .material(CEItems.GLINTSTONE_DIAMOND).material(Items.ENDER_PEARL).material(Items.IRON_SWORD)
+                .material(Items.WARPED_PLANKS)::unlockedBy, CEItems.GLINTSTONE_DIAMOND.get())
+                .save(pvd, getID(CEItems.QINGMING_SWORD_CASE));
         // melee
         unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.SAKURA_BLADE.asStack())
                 .material(CCItems.SAKURA_STEEL).material(Items.EMERALD).material(Items.FLINT)::unlockedBy, CCItems.SAKURA_STEEL.get())
                 .save(pvd, getID(CEItems.SAKURA_BLADE));
+        unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.CHERRY_THORN.asStack())
+                .material(CCItems.SAKURA_FRAGMENT).material(Items.PINK_PETALS).material(Items.FLINT)::unlockedBy, CCItems.SAKURA_FRAGMENT.get())
+                .save(pvd, getID(CEItems.CHERRY_THORN));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.SAKURA_EDGE.asStack())
+                .material(CCItems.SAKURA_STEEL).material(Items.EMERALD).material(Items.CHERRY_LEAVES)::unlockedBy, CCItems.SAKURA_STEEL.get())
+                .save(pvd, getID(CEItems.SAKURA_EDGE));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.FALLEN_SAKURA.asStack())
+                .material(CCItems.SAKURA_STEEL).material(CCItems.SAKURA_FRAGMENT).material(Items.CHERRY_LEAVES)
+                .material(Items.PHANTOM_MEMBRANE)::unlockedBy, CCItems.SAKURA_STEEL.get())
+                .save(pvd, getID(CEItems.FALLEN_SAKURA));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.PETAL_REAPER.asStack())
+                .material(CCItems.SAKURA_STEEL).material(Items.WITHER_ROSE).material(Items.CHERRY_LEAVES)
+                .material(Items.IRON_INGOT)::unlockedBy, CCItems.SAKURA_STEEL.get())
+                .save(pvd, getID(CEItems.PETAL_REAPER));
+        unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.TIDE_FANG.asStack())
+                .material(CCItems.OCEAN_INGOT).material(Items.PRISMARINE_SHARD).material(Items.KELP)::unlockedBy, CCItems.OCEAN_INGOT.get())
+                .save(pvd, getID(CEItems.TIDE_FANG));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.CORAL_EDGE.asStack())
+                .material(CCItems.OCEAN_ESSENCE).material(Items.PRISMARINE_CRYSTALS).material(Items.BRAIN_CORAL)::unlockedBy, CCItems.OCEAN_ESSENCE.get())
+                .save(pvd, getID(CEItems.CORAL_EDGE));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.RIPTIDE_BLADE.asStack())
+                .material(CCItems.OCEAN_INGOT).material(Items.NAUTILUS_SHELL).material(Items.PRISMARINE_CRYSTALS)::unlockedBy, CCItems.OCEAN_INGOT.get())
+                .save(pvd, getID(CEItems.RIPTIDE_BLADE));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.PRISMARINE_EDGE.asStack())
+                .material(CCItems.OCEAN_INGOT).material(Items.PRISMARINE_SHARD).material(Items.INK_SAC)::unlockedBy, CCItems.OCEAN_INGOT.get())
+                .save(pvd, getID(CEItems.PRISMARINE_EDGE));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.TSUNAMI_GREATSWORD.asStack())
+                .material(Items.HEART_OF_THE_SEA).material(CCItems.OCEAN_ESSENCE).material(Items.PRISMARINE_CRYSTALS)
+                .material(Items.SPONGE)::unlockedBy, Items.HEART_OF_THE_SEA)
+                .save(pvd, getID(CEItems.TSUNAMI_GREATSWORD));
+        unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.VIRTUAL_GOLD_DAGGER.asStack())
+                .material(CCItems.VIRTUAL_GOLD_INGOT).material(Items.GOLD_NUGGET).material(Items.FLINT)::unlockedBy, CCItems.VIRTUAL_GOLD_INGOT.get())
+                .save(pvd, getID(CEItems.VIRTUAL_GOLD_DAGGER));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.VIRTUAL_GOLD_SABER.asStack())
+                .material(CCItems.VIRTUAL_GOLD_INGOT).material(Items.AMETHYST_SHARD).material(Items.GLOWSTONE_DUST)::unlockedBy, CCItems.VIRTUAL_GOLD_INGOT.get())
+                .save(pvd, getID(CEItems.VIRTUAL_GOLD_SABER));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.VIRTUAL_GOLD_LONGSWORD.asStack())
+                .material(CCItems.VIRTUAL_GOLD_INGOT).material(Items.GOLD_INGOT).material(Items.QUARTZ)::unlockedBy, CCItems.VIRTUAL_GOLD_INGOT.get())
+                .save(pvd, getID(CEItems.VIRTUAL_GOLD_LONGSWORD));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.VIRTUAL_GOLD_GREATSWORD.asStack())
+                .material(CCItems.VIRTUAL_GOLD_INGOT).material(CEItems.GLINTSTONE_DIAMOND).material(Items.GOLD_BLOCK)
+                .material(Items.QUARTZ)::unlockedBy, CCItems.VIRTUAL_GOLD_INGOT.get())
+                .save(pvd, getID(CEItems.VIRTUAL_GOLD_GREATSWORD));
         unlock(pvd, new CEForgeRecipeBuilder(Items.STICK, CEItems.DECEITFUL_BLADE.asStack())
                 .material(CCItems.VIRTUAL_GOLD_INGOT).material(Items.REDSTONE).material(Items.FLINT)::unlockedBy, CCItems.SAKURA_STEEL.get())
                 .save(pvd, getID(CEItems.DECEITFUL_BLADE));
@@ -185,6 +232,10 @@ public class CERecipeGen {
                 .material(CEItems.GLINTSTONE_DIAMOND).material(Items.GLOWSTONE).material(Items.AMETHYST_SHARD)
                 .material(Items.GOLD_INGOT)::unlockedBy, CEItems.GLINTSTONE_DIAMOND.get())
                 .save(pvd, getID(CEItems.GLINTSTONE_SCYTHE));
+        unlock(pvd, new CEForgeRecipeBuilder(CEItems.REINFORCED_GRIP.get(), CEItems.PAST_PHANTOM.asStack())
+                .material(Items.PHANTOM_MEMBRANE).material(Items.ENDER_PEARL).material(Items.AMETHYST_SHARD)
+                .material(Items.GOLD_INGOT)::unlockedBy, Items.PHANTOM_MEMBRANE)
+                .save(pvd, getID(CEItems.PAST_PHANTOM));
         // upgrade
         unlock(pvd, new CEForgeRecipeBuilder(CETagGen.UPGRADEABLE_MELEE, ItemStack.EMPTY)
                 .material(Items.IRON_INGOT).material(Items.COPPER_INGOT).material(Items.COPPER_INGOT)
@@ -246,6 +297,10 @@ public class CERecipeGen {
                 .material(Items.COPPER_INGOT).material(Items.ECHO_SHARD).material(CCItems.LIGHT_FRAGMENT)
                 .material(Items.EXPERIENCE_BOTTLE).material(CEItems.GLINTSTONE_DIAMOND)::unlockedBy, Items.CROSSBOW)
                 .save(pvd, getID(CEItems.GLINTSTONE_RESONANCE));
+        unlock(pvd, new CEForgeRecipeBuilder(Items.CROSSBOW, CEItems.FUTURE_VOICE.asStack())
+                .material(Items.NOTE_BLOCK).material(Items.ECHO_SHARD).material(Items.DIAMOND)
+                .material(Items.CYAN_DYE).material(Items.PINK_DYE)::unlockedBy, Items.CROSSBOW)
+                .save(pvd, getID(CEItems.FUTURE_VOICE));
         // upgrade
         unlock(pvd, new CEForgeRecipeBuilder(CETagGen.UPGRADEABLE_RANGED)
                 .material(Items.BOOK).material(Items.GOLD_INGOT).material(Items.QUARTZ)

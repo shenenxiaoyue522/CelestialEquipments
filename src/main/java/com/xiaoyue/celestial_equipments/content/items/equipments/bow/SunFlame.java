@@ -12,9 +12,6 @@ import dev.xkmc.l2damagetracker.contents.attack.AttackCache;
 import dev.xkmc.l2damagetracker.contents.attack.DamageModifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -35,20 +32,20 @@ public class SunFlame extends UpgradeableBow implements IAttackConfig {
     @SubscribeTooltip(id = "sun_flame")
     public static TooltipEntry tooltip = TooltipEntry.define("Increases damage by %s when attacking burning targets");
 
-    public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * lv)));
-        list.add(burnTimeTooltip.withGray(TooltipEntry.num((burnTimeConfig.get() / 20) * lv)));
-    }
-
     @Override
-    protected void onConfigShoot(ItemStack bow, Player shooter, ArrowItem arrowItem, AbstractArrow arrow, float pull, int lv) {
-        arrow.setSecondsOnFire(arrow.getRemainingFireTicks() + burnTimeConfig.get() * lv);
+    public void addTooltips(ItemStack stack, List<Component> list, int lv) {
+        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * (lv + 1))));
+        list.add(burnTimeTooltip.withGray(TooltipEntry.num(burnTimeConfig.get() * (lv + 1) / 20f)));
     }
 
     @Override
     public void onProjectileHurt(ItemStack stack, LivingEntity attacker, AttackCache cache, int lv) {
-        if (cache.getAttackTarget().isOnFire()) {
-            cache.addHurtModifier(DamageModifier.multBase(dmgConfig.floatValue() * lv));
+        LivingEntity target = cache.getAttackTarget();
+        if (target.isOnFire()) {
+            cache.addHurtModifier(DamageModifier.multBase(dmgConfig.floatValue() * (lv + 1)));
+        }
+        if (!target.fireImmune() && !target.isInWaterRainOrBubble()) {
+            target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), burnTimeConfig.get() * (lv + 1)));
         }
     }
 }

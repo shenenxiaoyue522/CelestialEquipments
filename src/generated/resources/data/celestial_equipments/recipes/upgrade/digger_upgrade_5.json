@@ -3,6 +3,7 @@
   "input": {
     "tag": "celestial_equipments:upgradeable_digger"
   },
+  "inputTag": "celestial_equipments:upgradeable_digger",
   "isUpgrade": true,
   "levelCondition": 5,
   "materials": [

@@ -8,15 +8,6 @@ public class CELangData {
     @SubscribeTooltip(key = "celestial_equipments.attribute.mining_speed")
     public static TooltipEntry miningSpeed = TooltipEntry.define("Mining Speed");
 
-    @SubscribeTooltip(key = "hud.celestial_equipments.momentum")
-    public static TooltipEntry momentum = TooltipEntry.define("Momentum");
-
-    @SubscribeTooltip(key = "message.celestial_equipments.not_enough_momentum")
-    public static TooltipEntry notEnoughMomentum = TooltipEntry.define("Not enough Momentum");
-
-    @SubscribeTooltip(key = "message.celestial_equipments.not_enough_health")
-    public static TooltipEntry notEnoughHealth = TooltipEntry.define("Not enough Health");
-
     @SubscribeTooltip(key = "jei.find")
     public static TooltipEntry jeiFind = TooltipEntry.define("Can be found in %s");
 

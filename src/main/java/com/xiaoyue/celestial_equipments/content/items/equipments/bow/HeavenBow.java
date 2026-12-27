@@ -34,7 +34,7 @@ public class HeavenBow extends UpgradeableBow implements IAttackConfig {
 
     @Override
     public void onCreateSource(ItemStack stack, LivingEntity attacker, CreateSourceEvent event, int lv) {
-        if (lv > 0 && event.getDirect() != null && event.getDirect() instanceof AbstractArrow) {
+        if (event.getDirect() instanceof AbstractArrow) {
             event.enable(DefaultDamageState.BYPASS_MAGIC);
         }
     }

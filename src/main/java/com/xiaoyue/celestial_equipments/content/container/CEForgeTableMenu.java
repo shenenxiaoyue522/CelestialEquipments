@@ -5,8 +5,6 @@ import com.xiaoyue.celestial_equipments.register.CEMenus;
 import com.xiaoyue.celestial_equipments.register.CERecipes;
 import com.xiaoyue.celestial_invoker.content.generic.shared.IControlSlotMenu;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,17 +17,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LevelEvent;
 
+import static com.xiaoyue.celestial_equipments.content.recipes.CEForgeRecipe.Inv.OUTPUT;
+
 public class CEForgeTableMenu extends AbstractContainerMenu implements IControlSlotMenu {
 
     public final ContainerLevelAccess access;
     public final CEForgeRecipe.Inv craftInv;
-    public final Player player;
 
     public CEForgeTableMenu(int pContainerId, Inventory inv, ContainerLevelAccess access) {
         super(CEMenus.EQUIPMENT_FORGE_TABLE_MENU.get(), pContainerId);
         this.access = access;
         this.craftInv = new CEForgeRecipe.Inv();
-        this.player = inv.player;
         addSlot(slot(craftInv, 0, 16, 36));
         int index = 1;
         for(int row = 0; row < 3; ++row) {
@@ -37,7 +35,7 @@ public class CEForgeTableMenu extends AbstractContainerMenu implements IControlS
                 this.addSlot(slot(this.craftInv, index++, 59 + col * 18, 18 + row * 18));
             }
         }
-        addSlot(slot(craftInv, 10, 143, 36));
+        addSlot(slot(craftInv, OUTPUT, 143, 36));
         addPlayerSlots(inv);
     }
 
@@ -57,23 +55,10 @@ public class CEForgeTableMenu extends AbstractContainerMenu implements IControlS
     }
 
     private void crafting(Level level) {
-        if (!level.isClientSide()) {
-            ItemStack result = ItemStack.EMPTY;
-            CEForgeRecipe.Inv recipeInv = new CEForgeRecipe.Inv();
-            for (int i = 1; i < 9; i++) {
-                recipeInv.addItem(craftInv.getItem(i));
-            }
-            var opt = level.getRecipeManager().getRecipeFor(CERecipes.RT_FORGE.get(), recipeInv, level);
-            if (opt.isPresent()) {
-                CEForgeRecipe recipe = opt.get();
-                if (recipe.matchesInput(craftInv.getItem(0))) {
-                    result = recipe.assemble(craftInv.getItem(0));
-                }
-            }
-            craftInv.setItem(10, result.copy());
-            var packet = new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 10, result);
-            ((ServerPlayer) player).connection.send(packet);
-        }
+        if (level.isClientSide()) return;
+        var recipe = level.getRecipeManager().getRecipeFor(CERecipes.RT_FORGE.get(), craftInv, level);
+        craftInv.setItem(OUTPUT, recipe.map(r -> r.assemble(craftInv, level.registryAccess())).orElse(ItemStack.EMPTY));
+        broadcastChanges();
     }
 
     @Override
@@ -84,17 +69,16 @@ public class CEForgeTableMenu extends AbstractContainerMenu implements IControlS
     }
 
     private boolean isOutputSlot(Container inv, int slot) {
-        return inv.equals(craftInv) && slot == 10;
+        return inv == craftInv && slot == OUTPUT;
     }
 
     @Override
     public void onTake(Slot slot, Player player, ItemStack stack) {
         if (isOutputSlot(slot.container, slot.getSlotIndex())) {
-            for (int i = 0; i < craftInv.getContainerSize(); i++) {
-                ItemStack invItem = craftInv.getItem(i);
-                invItem.shrink(1);
-                craftInv.setItem(i, invItem.copy());
+            for (int i = 0; i < OUTPUT; i++) {
+                craftInv.removeItem(i, 1);
             }
+            access.execute((level, pos) -> crafting(level));
             player.level().levelEvent(LevelEvent.SOUND_ANVIL_USED, player.getOnPos(), 0);
         }
     }
@@ -106,42 +90,28 @@ public class CEForgeTableMenu extends AbstractContainerMenu implements IControlS
 
     @Override
     public int getMaxStackSize(Slot slot, ItemStack stack) {
-        return 64;
+        return stack.getMaxStackSize();
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack stack = ItemStack.EMPTY;
         Slot slot = slots.get(index);
-        if (slot.hasItem()) {
-            ItemStack slotItem = slot.getItem();
-            stack = slotItem;
-            if (index >= 0 && index < 11) {
-                if (!moveItemStackTo(slotItem, 11, 47, true)) {
-                    return ItemStack.EMPTY;
-                }
-            } else if (index >= 11 && index < 38) {
-                if (!moveItemStackTo(slotItem, 0, 11, false)) {
-                    if (!moveItemStackTo(slotItem, 38, 47, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                }
-            } else if (index >= 38 && index < 47) {
-                if (!moveItemStackTo(slotItem, 0, 11, false)) {
-                    if (!moveItemStackTo(slotItem, 11, 37, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                }
-            }
-            if (slotItem.isEmpty()) {
-                slot.set(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
-            if (slotItem.getCount() == stack.getCount()) {
-                stack = ItemStack.EMPTY;
-            }
+        if (!slot.hasItem()) return ItemStack.EMPTY;
+        ItemStack slotItem = slot.getItem();
+        ItemStack stack = slotItem.copy();
+        int start = OUTPUT + 1;
+        int hotbar = start + 27;
+        if (index < start) {
+            if (!moveItemStackTo(slotItem, start, slots.size(), true)) return ItemStack.EMPTY;
+        } else if (!moveItemStackTo(slotItem, 0, OUTPUT, false)) {
+            if (index < hotbar) {
+                if (!moveItemStackTo(slotItem, hotbar, slots.size(), false)) return ItemStack.EMPTY;
+            } else if (!moveItemStackTo(slotItem, start, hotbar, false)) return ItemStack.EMPTY;
         }
+        if (slotItem.getCount() == stack.getCount()) return ItemStack.EMPTY;
+        if (slotItem.isEmpty()) slot.set(ItemStack.EMPTY);
+        else slot.setChanged();
+        slot.onTake(player, slotItem);
         return stack;
     }
 
@@ -153,7 +123,7 @@ public class CEForgeTableMenu extends AbstractContainerMenu implements IControlS
     @Override
     public void removed(Player pPlayer) {
         super.removed(pPlayer);
-        craftInv.setItem(10, ItemStack.EMPTY);
+        craftInv.setItem(OUTPUT, ItemStack.EMPTY);
         Containers.dropContents(pPlayer.level(), pPlayer.getOnPos(), craftInv);
     }
 }

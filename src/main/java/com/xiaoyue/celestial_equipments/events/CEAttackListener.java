@@ -4,9 +4,10 @@ import com.xiaoyue.celestial_equipments.content.items.curios.*;
 import com.xiaoyue.celestial_equipments.content.items.equipments.armor.CelestialWitch;
 import com.xiaoyue.celestial_equipments.content.items.equipments.armor.ChasingSummer;
 import com.xiaoyue.celestial_equipments.content.items.equipments.armor.MortalShadow;
+import com.xiaoyue.celestial_equipments.content.items.equipments.crossbow.FutureVoice;
 import com.xiaoyue.celestial_equipments.content.items.generic.GenericArmorItem;
+import com.xiaoyue.celestial_equipments.content.items.generic.UpgradeableBow;
 import com.xiaoyue.celestial_equipments.content.library.IAttackConfig;
-import com.xiaoyue.celestial_equipments.content.library.Momentum;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.invoker.config.ConfigHolderEntry;
 import com.xiaoyue.celestial_invoker.invoker.config.value.DoubleConfigEntry;
@@ -16,7 +17,7 @@ import dev.xkmc.l2damagetracker.contents.attack.AttackListener;
 import dev.xkmc.l2damagetracker.contents.attack.CreateSourceEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
@@ -26,7 +27,8 @@ public class CEAttackListener implements AttackListener {
 
     @Override
     public void onCreateSource(CreateSourceEvent event) {
-        ItemStack stack = event.getAttacker().getMainHandItem();
+        ItemStack stack = event.getDirect() instanceof AbstractArrow arrow
+                ? UpgradeableBow.getShotBow(arrow) : event.getAttacker().getMainHandItem();
         if (stack.getItem() instanceof IAttackConfig attack) {
             attack.onCreateSource(stack, event.getAttacker(), event, EquipmentUtils.getLevel(stack));
         }
@@ -36,9 +38,6 @@ public class CEAttackListener implements AttackListener {
     @Override
     public void postAttack(AttackCache cache, LivingAttackEvent event, ItemStack weapon) {
         LivingEntity attacker = cache.getAttacker();
-        if (attacker instanceof Player player) {
-            Momentum.onHit(player, cache.getAttackTarget());
-        }
         GaleGrip.onAttack(attacker);
         SoulBelt.onAttacked(attacker, cache);
         CelestialWitch.postAttack(cache);
@@ -52,10 +51,12 @@ public class CEAttackListener implements AttackListener {
         if (attacker == null) return;
         ItemStack stack = attacker.getMainHandItem();
         DamageSource source = event.getSource();
+        FutureVoice.onArrowHit(event);
         if (IAttackConfig.isMelee(source) && stack.getItem() instanceof IAttackConfig attack) {
             attack.onMeleeHurt(stack, attacker, cache, EquipmentUtils.getLevel(stack));
         }
-        ItemStack useItem = attacker.getUseItem();
+        ItemStack useItem = source.getDirectEntity() instanceof AbstractArrow arrow
+                ? UpgradeableBow.getShotBow(arrow) : attacker.getUseItem();
         if (IAttackConfig.isProjectile(source) && useItem.getItem() instanceof IAttackConfig attack) {
             attack.onProjectileHurt(useItem, attacker, cache, EquipmentUtils.getLevel(useItem));
         }

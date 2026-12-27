@@ -45,12 +45,12 @@ public class DarkCrow extends UpgradeableBow {
 
     @Override
     public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * lv)));
+        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * (lv + 1))));
     }
 
     @Override
     protected void modify(EquipmentSlot slot, ItemStack stack, int lv, boolean selected, Multimap<Attribute, AttributeModifier> modify) {
-        if (lv >= 1 && slot.getType().equals(Type.HAND)) {
+        if (slot.getType().equals(Type.HAND)) {
             modify.put(Attributes.MOVEMENT_SPEED, ItemUtils.addMod("dark_crow", speedConfig.get(), 1));
         }
     }
@@ -58,7 +58,7 @@ public class DarkCrow extends UpgradeableBow {
     @Override
     protected void onConfigShoot(ItemStack bow, Player shooter, ArrowItem arrowItem, AbstractArrow arrow, float pull, int lv) {
         int light = CCUtils.getLight(shooter.level(), shooter.getOnPos());
-        float toAdd = (15 - light) * dmgConfig.floatValue() * lv;
+        float toAdd = (15 - light) * dmgConfig.floatValue() * (lv + 1);
         this.mulArrowBaseDamage(arrow, toAdd);
     }
 }

@@ -23,11 +23,7 @@ public class ClickEmptyPayload extends SerialPacketBase {
     @Override
     public void handle(NetworkEvent.Context ctx) {
         ServerPlayer player = ctx.getSender();
-        ctx.enqueueWork(() -> {
-            if (player != null) {
-                LightOfDawn.onLeftClick(player);
-            }
-        });
+        if (player != null && !isRight) ctx.enqueueWork(() -> LightOfDawn.onLeftClick(player));
         ctx.setPacketHandled(true);
     }
 }

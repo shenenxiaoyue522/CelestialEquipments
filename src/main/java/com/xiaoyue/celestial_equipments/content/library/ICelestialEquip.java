@@ -26,9 +26,6 @@ public interface ICelestialEquip {
     @SubscribeTooltip(id = "item_cooldown")
     TooltipEntry cooldownTooltip = TooltipEntry.define("Cooldown time: %s seconds");
 
-    @SubscribeTooltip(id = "momentum_cost")
-    TooltipEntry momentumCostTooltip = TooltipEntry.define("Consumes %s Momentum");
-
     @SubscribeTooltip(id = "shift_down")
     TooltipEntry shiftDownTooltip = TooltipEntry.define("Press [%s] to display equipment info details");
 
@@ -53,17 +50,10 @@ public interface ICelestialEquip {
     }
 
     default void addBaseTooltips(ItemStack stack, List<Component> list, boolean singleLevel) {
-        int lv = EquipmentUtils.getLevel(stack);
         list.add(Component.empty());
         if (!requiredShiftDown() || ClientHelper.hasShiftDown()) {
-            if (!singleLevel) {
-                EquipmentUtils.addExpTooltips(list, stack);
-                if (lv > 0 ) {
-                    this.addTooltips(stack, list, lv);
-                }
-            } else {
-                this.addTooltips(stack, list, lv);
-            }
+            if (!singleLevel) EquipmentUtils.addExpTooltips(list, stack);
+            this.addTooltips(stack, list, EquipmentUtils.getLevel(stack));
         } else {
             list.add(shiftDownTooltip.withGray(Component.literal("SHIFT").withStyle(ChatFormatting.YELLOW)));
         }
@@ -92,19 +82,6 @@ public interface ICelestialEquip {
         if (entity instanceof Player player) {
             player.getCooldowns().addCooldown(this.self(), time);
         }
-    }
-
-    default int momentumCost() {
-        return 0;
-    }
-
-    default boolean hasMomentum(Player player) {
-        return Momentum.get(player) >= this.momentumCost();
-    }
-
-    default boolean consumeMomentum(Player player) {
-        int cost = this.momentumCost();
-        return cost <= 0 || Momentum.spend(player, cost);
     }
 
     default Rarity getEquipmentRarity(int level) {

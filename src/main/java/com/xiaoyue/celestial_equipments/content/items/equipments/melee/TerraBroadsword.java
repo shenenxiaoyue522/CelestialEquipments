@@ -5,7 +5,6 @@ import com.xiaoyue.celestial_core.utils.EntityUtils;
 import com.xiaoyue.celestial_equipments.CelestialEquipments;
 import com.xiaoyue.celestial_equipments.content.items.generic.UpgradeableMelee;
 import com.xiaoyue.celestial_equipments.content.library.type.MeleeType;
-import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
 import com.xiaoyue.celestial_invoker.content.entities.AirBladeEntity;
 import com.xiaoyue.celestial_invoker.content.generic.item.api.IAirBladeUser;
 import com.xiaoyue.celestial_invoker.content.generic.item.api.IClickInteraction;
@@ -64,7 +63,7 @@ public class TerraBroadsword extends UpgradeableMelee implements IAirBladeUser, 
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
         ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-        if (this.cooldownReady(pPlayer) && EquipmentUtils.getLevel(stack) > 0) {
+        if (this.cooldownReady(pPlayer)) {
             Vec3 end = pPlayer.getLookAngle().scale(1.6f);
             for (int i = 0; i < 4; i++) {
                 pPlayer.setDeltaMovement(end.x, pPlayer.getDeltaMovement().y() + 0.05f, end.z);
@@ -89,8 +88,8 @@ public class TerraBroadsword extends UpgradeableMelee implements IAirBladeUser, 
         return IAirBladeUser.super.getSource(blade, shooter);
     }
 
-    private void shootAirBlade(Level level, Player player, ItemStack stack, int lv) {
-        if (lv > 0 && EntityUtils.isFullCharged(player)) {
+    private void shootAirBlade(Level level, Player player, ItemStack stack) {
+        if (EntityUtils.isFullCharged(player)) {
             AirBladeEntity blade = new AirBladeEntity(level);
             float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
             float zr = (float) (player.getRandom().nextDouble() * 360f);
@@ -114,17 +113,17 @@ public class TerraBroadsword extends UpgradeableMelee implements IAirBladeUser, 
 
     @Override
     public void onLeftClickEmpty(Player player, ItemStack stack, InteractionHand hand) {
-        shootAirBlade(player.level(), player, stack, EquipmentUtils.getLevel(stack));
+        shootAirBlade(player.level(), player, stack);
     }
 
     @Override
     public void onLeftClickBlock(Player player, ItemStack stack, PlayerInteractEvent.LeftClickBlock event) {
-        shootAirBlade(player.level(), player, stack, EquipmentUtils.getLevel(stack));
+        shootAirBlade(player.level(), player, stack);
     }
 
     @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
-        shootAirBlade(player.level(), player, stack, EquipmentUtils.getLevel(stack));
+        shootAirBlade(player.level(), player, stack);
         return false;
     }
 }

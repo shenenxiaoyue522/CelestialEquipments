@@ -3,6 +3,7 @@
   "input": {
     "tag": "celestial_equipments:upgradeable_ranged"
   },
+  "inputTag": "celestial_equipments:upgradeable_ranged",
   "isUpgrade": true,
   "levelCondition": 20,
   "materials": [

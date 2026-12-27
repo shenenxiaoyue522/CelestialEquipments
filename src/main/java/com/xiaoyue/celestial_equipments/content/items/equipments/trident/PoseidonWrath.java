@@ -70,7 +70,7 @@ public class PoseidonWrath extends UpgradeableTrident implements SimpleThrowingF
         ItemStack weapon = trident.weapon;
         Entity owner = trident.getOwner();
         int lv = EquipmentUtils.getLevel(weapon);
-        if (lv > 0 && owner instanceof LivingEntity attacker) {
+        if (owner instanceof LivingEntity attacker) {
             if (target instanceof LivingEntity livingTarget) {
                 EntityUtils.addEct(livingTarget, CCEffects.SOUL_SHATTER.get(), 200, 1);
                 for (int i = 0; i < 2; i++) {

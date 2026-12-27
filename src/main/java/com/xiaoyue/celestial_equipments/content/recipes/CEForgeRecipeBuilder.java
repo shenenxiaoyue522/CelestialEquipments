@@ -24,6 +24,7 @@ public class CEForgeRecipeBuilder extends BaseRecipeBuilder<CEForgeRecipeBuilder
     public CEForgeRecipeBuilder(TagKey<Item> input, ItemStack output) {
         super(CERecipes.RS_FORGE.get());
         recipe.input = Ingredient.of(input);
+        recipe.inputTag = input.location();
         recipe.output = output;
         recipe.levelCondition = -1;
     }
@@ -31,6 +32,7 @@ public class CEForgeRecipeBuilder extends BaseRecipeBuilder<CEForgeRecipeBuilder
     public CEForgeRecipeBuilder(TagKey<Item> input) {
         super(CERecipes.RS_FORGE.get());
         recipe.input = Ingredient.of(input);
+        recipe.inputTag = input.location();
         recipe.output = ItemStack.EMPTY;
         recipe.levelCondition = -1;
     }

@@ -29,13 +29,13 @@ public class UndeadSword extends UpgradeableMelee implements IAttackConfig {
 
     @Override
     public void addTooltips(ItemStack stack, List<Component> list, int lv) {
-        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * lv)));
+        list.add(tooltip.withGray(TooltipEntry.per(dmgConfig.get() * (lv + 1))));
     }
 
     @Override
     public void onMeleeHurt(ItemStack stack, LivingEntity attacker, AttackCache cache, int lv) {
         float missHp = attacker.getMaxHealth() - attacker.getHealth();
-        float toAdd = missHp * dmgConfig.floatValue() * lv;
+        float toAdd = missHp * dmgConfig.floatValue() * (lv + 1);
         cache.addHurtModifier(DamageModifier.multBase(toAdd));
     }
 }

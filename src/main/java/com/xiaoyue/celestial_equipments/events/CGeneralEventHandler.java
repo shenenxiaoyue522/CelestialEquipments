@@ -7,7 +7,6 @@ import com.xiaoyue.celestial_equipments.content.items.curios.IridescentBadge;
 import com.xiaoyue.celestial_equipments.content.items.equipments.melee.BloodBinding;
 import com.xiaoyue.celestial_equipments.content.items.generic.GenericDiggerItem;
 import com.xiaoyue.celestial_equipments.content.library.ICelestialEquip;
-import com.xiaoyue.celestial_equipments.content.library.Momentum;
 import com.xiaoyue.celestial_equipments.register.CEEffects;
 import com.xiaoyue.celestial_equipments.register.CEItems;
 import com.xiaoyue.celestial_equipments.utils.EquipmentUtils;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.AnvilUpdateEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -66,31 +64,9 @@ public class CGeneralEventHandler {
                     EquipmentUtils.addExp(weapon, (int) (entity.getMaxHealth() / 20.0F));
                 }
             }
-            BloodBinding.onMeleeKill(weapon, attacker);
-        }
-        if (entity.level().isClientSide()) return;
-        if (source instanceof Player player) {
-            Momentum.onKill(player);
-        }
-        if (entity instanceof Player player) {
-            Momentum.clear(player);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onPlayerHurt(LivingDamageEvent event) {
-        if (event.getEntity().level().isClientSide() || event.getAmount() <= 0) {
-            return;
-        }
-        if (event.getEntity() instanceof Player player && !player.isCreative() && !player.isSpectator()) {
-            Momentum.onHurt(player);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            Momentum.reset(player);
+            if (weapon.getItem() instanceof BloodBinding && event.getSource().getDirectEntity() == attacker) {
+                BloodBinding.onMeleeKill(weapon, attacker);
+            }
         }
     }
 
